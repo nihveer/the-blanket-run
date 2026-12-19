@@ -26,6 +26,12 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 
 ## Log
 
+### frontend-engineer + ux-designer + qa-engineer · Phase 7 · volunteer and coordinator screens
+Done: Find a run (filters, `?needId=` focus, bundle tags, claim dialog with an idempotency key made when the dialog opens, inline "someone else got there first" on 409), My runs and run detail (one primary action per status, release/return behind confirms, mid-route review panel with ranked redirect options, IST timeline), Shelter needs (grouped by shelter, coordinator edit dialog with a live server dry-run preview of auto-releases and flags, version-conflict reload, new need), Inventory (per-point summary, add bundle, retire), Activity, coordinator Run board with review queue, Reset demo page with typed confirmation, recent activity on the dashboard. Every mutation invalidates the affected query keys.
+Checks: format, typecheck, lint, 163 tests, build. Browser test on the dev sandbox as a coordinator: reset, lost race shown inline, claim, pickup, need cut 20 → 5 previewed as "will flag for review", run flagged, redirected to the HIGH-priority shelter, delivered; board, inventory and activity pages render; dev data reset afterwards.
+Production backend updated to the Phase 6 code (Lambda hotswap, outputs unchanged).
+Open: seed production via Reset demo on the hosted site; Phase 8 (Race Lab, Under-the-hood panel, polish).
+
 ### lead · Phase 1 · scaffold and visual foundation
 Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
 

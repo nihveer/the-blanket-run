@@ -24,3 +24,4 @@ Facts only, no secrets and no account ids.
 
 To update the production backend: `npx ampx sandbox --once --identifier prod --profile blanketrun`, then regenerate the outputs file with `npx ampx generate outputs --stack <prod stack name> --out-dir config` and rename it.
 | 2026-12-19 18:10 | Deployment r98eti5v3d (commit cbbbcab) active; hosted sign-in page confirmed in a private window. Build log confirmed `amplify.jsonc` is honoured (custom install command ran). An earlier deployment left a stale `index.html` in some CDN edges for a while | OK |
+| 2026-12-19 19:40 | Production backend updated to Phase 6 code with `ampx sandbox --once --identifier prod --outputs-out-dir <temp>` (keeps the local dev outputs file); Lambda hotswap, outputs unchanged | OK |
