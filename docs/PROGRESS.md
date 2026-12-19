@@ -7,7 +7,8 @@ Hand-off memory between sessions and roles. Newest entries at the bottom of each
 - **Demo accounts:** coordinator "Azure" (in COORDINATORS group) exists in the sandbox user pool. Volunteer accounts (Asha, Ravi) still to be created in Phase 7. The production user pool (Phase 2H) is separate and needs its own accounts.
 - **Repo:** https://github.com/nihveer/the-blanket-run (public)
 - **Phase 3 (shared domain, planner, docs): complete.** 95 unit tests pass. Docs: `docs/data-model.md`, `docs/api-contract.md`.
-- **Next phase:** 4 (repositories, read endpoints, seed and guarded reset). Phase 2H (Amplify Hosting) still pending the owner's GitHub connection in the Amplify console.
+- **Phase 4 (read API, seed, guarded reset): complete and verified live** (sandbox, 2026-12-19). Demo data is seeded (33 items).
+- **Next phase:** 5 (atomic claim engine; Opus recommended). Phase 2H (Amplify Hosting) still pending the owner's GitHub connection in the Amplify console.
 - **Sandbox deployed:** yes, 2026-12-19 15:55 IST, stack `amplify-theblanketrun-dell-sandbox-8add58627a` in ap-south-1 (CDK bootstrapped by the owner via CloudShell). Keep `npx ampx sandbox --profile blanketrun` running in a terminal while developing.
 - **Production (Amplify Hosting) deployed:** no
 - **Open issues:** AWS budgets ($0.01 zero-spend + $1 monthly) still to be created by the owner in Billing → Budgets.
@@ -25,6 +26,12 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 
 ### lead · Phase 1 · scaffold and visual foundation
 Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
+
+### domain-engineer + cloud-architect · Phase 4 · read API
+Done: `keys.ts` (only place key strings are built, sparse GSI attrs), `store.ts` (Store interface, DynamoDB impl, opaque cursors; `MemoryStore` for tests), `repo.ts` (Query-only reads, `resetAndSeed`), `readRoutes.ts` (dashboard, points, bundles, shelters, needs, opportunities, claims mine/active/:id, activity, guarded reset). `DEMO_MODE=true` set in `backend.ts`.
+Checks: typecheck, lint, build, 112 tests green. Live on sandbox: reset-demo 200 (33 items), all 8 reads 200, dashboard shows 30/16/6 units available.
+Note: leave the sandbox watcher off while editing; use `npx ampx sandbox --once --profile blanketrun` to deploy (the watcher redeploys on every save and hit lock errors).
+Open: Phase 5 claim transaction.
 
 ### domain-engineer + qa-engineer + submission-writer · Phase 3 · shared domain
 Done: `shared/` types, strict zod schemas, error codes, claim and bundle state machines, `planNeedChange` (CLAIMED-first auto-release, PICKED_UP flagged, indivisible over-detach), `checkInvariants`, deterministic fictional seed (52 units available, contested bundle B-301). Backend `DomainError` now re-exports the shared `RuleError`.
