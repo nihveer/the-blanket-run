@@ -13,7 +13,11 @@ import { api } from './functions/api/resource'
 const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
-  // The Amplify Hosting domain is appended in Phase 2H via the ALLOWED_ORIGINS_EXTRA variable.
+  // On Amplify Hosting builds, AWS_APP_ID and AWS_BRANCH are set, so the hosted origin is known
+  // without any manual step. ALLOWED_ORIGINS_EXTRA can add a custom domain later.
+  ...(process.env.AWS_APP_ID && process.env.AWS_BRANCH
+    ? [`https://${process.env.AWS_BRANCH}.${process.env.AWS_APP_ID}.amplifyapp.com`]
+    : []),
   ...(process.env.ALLOWED_ORIGINS_EXTRA?.split(',')
     .map((o) => o.trim())
     .filter(Boolean) ?? []),
