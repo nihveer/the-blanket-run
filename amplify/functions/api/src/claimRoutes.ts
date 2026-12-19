@@ -48,16 +48,19 @@ export function addClaimRoutes(router: Router): void {
     return runRaceLab(actor, validate(raceLabSchema, body))
   })
 
-  router.add('POST', '/needs', async ({ actor, body }) =>
-    createNeed(actor, validate(needCreateSchema, body)),
-  )
-  router.add('PATCH', '/needs/:id', async ({ actor, params, body }) =>
-    patchNeed(actor, validate(uuid, params.id), validate(needPatchSchema, body)),
-  )
+  router.add('POST', '/needs', async ({ actor, body }) => {
+    requireCoordinator(actor)
+    return createNeed(actor, validate(needCreateSchema, body))
+  })
+  router.add('PATCH', '/needs/:id', async ({ actor, params, body }) => {
+    requireCoordinator(actor)
+    return patchNeed(actor, validate(uuid, params.id), validate(needPatchSchema, body))
+  })
 
-  router.add('POST', '/bundles', async ({ actor, body }) =>
-    createBundle(actor, validate(bundleCreateSchema, body)),
-  )
+  router.add('POST', '/bundles', async ({ actor, body }) => {
+    requireCoordinator(actor)
+    return createBundle(actor, validate(bundleCreateSchema, body))
+  })
   router.add('POST', '/bundles/:id/retire', async ({ actor, params, body }) =>
     retireBundle(
       actor,
