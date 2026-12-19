@@ -3,9 +3,10 @@
 Hand-off memory between sessions and roles. Newest entries at the bottom of each section.
 
 ## Current state
-- **Current phase:** 0 complete (environment, baseline); repo https://github.com/nihveer/the-blanket-run (public, 3 commits pushed)
-- **Next phase:** 1 (scaffold and visual foundation)
-- **Sandbox deployed:** no
+- **Current phase:** 2 in progress (backend deployed to sandbox; demo accounts and `/health` smoke test pending). Phases 0 and 1 complete.
+- **Repo:** https://github.com/nihveer/the-blanket-run (public)
+- **Next phase:** 2H (Amplify Hosting), then 3 (shared domain, planner, docs)
+- **Sandbox deployed:** yes, 2026-12-19 15:55 IST, stack `amplify-theblanketrun-dell-sandbox-8add58627a` in ap-south-1 (CDK bootstrapped by the owner via CloudShell). Keep `npx ampx sandbox --profile blanketrun` running in a terminal while developing.
 - **Production (Amplify Hosting) deployed:** no
 - **Open issues:** AWS budgets ($0.01 zero-spend + $1 monthly) still to be created by the owner in Billing → Budgets.
 
@@ -15,7 +16,17 @@ Hand-off memory between sessions and roles. Newest entries at the bottom of each
 - AWS CLI profile `blanketrun` (region ap-south-1) signs in as IAM user `blanketrun-dev`
 - GitHub account `nihveer`; commits use the GitHub noreply email
 
+## Cost check (end of Phase 2 deploy)
+Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Methods), Lambda (Function, Permissions), DynamoDB Table, Logs LogGroup (1-week retention), Cognito (UserPool, Client, Group, IdentityPool), IAM roles and policies, CDK metadata. None are on the forbidden list. Owner reminder: glance at Billing → Free tier and Budgets.
+
 ## Log
+
+### lead · Phase 1 · scaffold and visual foundation
+Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
+
+### cloud-architect + frontend-engineer · Phase 2 · backend foundation
+Done: Cognito auth (COORDINATORS group), single DynamoDB table with GSI1-3, REST API with Cognito authorizer, Lambda router with /health and /me, branded sign-in, authenticated API client. Sandbox deployed; unauthenticated GET /health returns 401 as expected.
+Open: sign up three demo users, add the coordinator to the group, verify /health and /me from the browser.
 
 ### lead · Phase 0 · repository baseline
 Done: git init on `main`, `.gitignore`, `.editorconfig`, `.gitattributes`.
