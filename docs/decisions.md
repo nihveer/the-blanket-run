@@ -28,4 +28,5 @@ Format: decision, reason, rejected alternatives. Full detail lives in `BLANKET_R
 
 ## Deviations
 - 2026-12-19: Node.js 24 LTS is used locally instead of 22 (Node 24 is the current LTS line that installed cleanly).
+- 2026-12-19: **Vite 7 + Vitest 4 instead of the Vite 8 template.** Windows Application Control on the dev machine blocks the unsigned native files of Rolldown (Vite 8) and Rollup. `package.json` therefore pins `vite@7`, `vitest@4`, `@testing-library/jest-dom@6` and overrides `rollup` with `@rollup/wasm-node` (WebAssembly, no native file). Amplify Hosting builds on Linux and is unaffected by the override.
 - 2026-12-19: the schedule starts at about 15:15 IST, roughly four hours later than the prompt assumed. See `plan.md`.

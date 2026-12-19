@@ -1,0 +1,6 @@
+node_modules
+dist
+coverage
+docs/design
+BLANKET_RUN_MASTER_PROMPT.md
+package-lock.json
