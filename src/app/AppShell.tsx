@@ -113,13 +113,13 @@ export function AppShell() {
           Demo data: all organisations and people are fictional.
         </div>
 
-        <header className="flex items-center gap-3 px-4 py-3 md:px-6">
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-6">
           <div className="md:hidden">
             <Brand />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <TraceToggle />
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-frost-soft px-3 py-1 text-xs whitespace-nowrap text-night">
+            <span className="hidden items-center gap-1.5 rounded-full bg-frost-soft sm:inline-flex px-3 py-1 text-xs whitespace-nowrap text-night">
               <Snowflake size={14} aria-hidden="true" />
               Tonight · 9°C (demo)
             </span>

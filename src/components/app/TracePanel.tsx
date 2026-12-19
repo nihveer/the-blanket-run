@@ -32,7 +32,8 @@ export function TraceToggle() {
       className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-night-border px-3 py-1 text-xs whitespace-nowrap text-ice-muted hover:text-ice"
     >
       <Layers size={14} aria-hidden="true" />
-      Under the hood: {on ? 'on' : 'off'}
+      <span className="hidden sm:inline">Under the hood:</span>
+      <span className="sm:hidden">Trace:</span> {on ? 'on' : 'off'}
     </button>
   )
 }
