@@ -17,3 +17,9 @@ Facts only, no secrets and no account ids.
 4. Production has its own user pool and table: create an account on the hosted site and add it to the `COORDINATORS` group, then use "Reset demo data".
 
 | 2026-12-19 | First Amplify build failed at `npm ci` (EUSAGE): package-lock.json was out of sync (zod 4 and @aws-cdk/toolkit-lib missing from the lock). Regenerated the lock; clean `npm ci` verified in an empty directory | Fixed |
+
+| 2026-12-19 17:25 | Hosting uses Amplify Gen 3: `amplify.yml` is ignored and the backend is NOT deployed by the hosting build. Added `amplify.jsonc` (build + spa_fallback) | Done |
+| 2026-12-19 17:23 | `ampx pipeline-deploy` with a made-up app id failed (the branch linker needs a real `d...` Amplify app id); stack rolled back | Not used |
+| 2026-12-19 17:27 | Production backend deployed as a named sandbox: `ampx sandbox --once --identifier prod`; public outputs committed at `config/amplify_outputs.production.json` | OK |
+
+To update the production backend: `npx ampx sandbox --once --identifier prod --profile blanketrun`, then regenerate the outputs file with `npx ampx generate outputs --stack <prod stack name> --out-dir config` and rename it.
