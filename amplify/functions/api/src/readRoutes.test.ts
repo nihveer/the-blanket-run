@@ -15,7 +15,7 @@ process.env.TABLE_NAME = 'test-table'
 process.env.DEMO_MODE = 'true'
 
 const coordinator: Actor = { volunteerId: 'c-1', name: 'Azure', isCoordinator: true }
-const volunteer: Actor = { volunteerId: 'seed-meera', name: 'Meera', isCoordinator: false }
+const volunteer: Actor = { volunteerId: 'seed-tamsin', name: 'Tamsin', isCoordinator: false }
 const stranger: Actor = { volunteerId: 'v-9', name: 'Asha', isCoordinator: false }
 
 const router = buildRouter()
@@ -64,7 +64,7 @@ describe('guarded demo reset', () => {
     await store.putMany([bundleItem({ ...contested, status: 'RETIRED' })])
     const res = await call('POST', '/admin/reset-demo', coordinator, { body: confirm })
     expect(res.written).toBeGreaterThan(30)
-    const bundles = await call('GET', `/points/${SEED_IDS.points.sunrise}/bundles`, volunteer)
+    const bundles = await call('GET', `/points/${SEED_IDS.points.brambleford}/bundles`, volunteer)
     expect(bundles.items.find((b: any) => b.label === 'B-301').status).toBe('AVAILABLE')
     const feed = await call('GET', '/activity', volunteer, { query: { limit: '1' } })
     expect(feed.items[0].type).toBe('DEMO_RESET')
@@ -110,13 +110,13 @@ describe('read endpoints', () => {
   it('lists points with available units and never leaks storage keys', async () => {
     const res = await call('GET', '/points', volunteer)
     expect(res.items).toHaveLength(3)
-    const kohra = res.items.find((p: any) => p.name.startsWith('Kohra'))
-    expect(kohra.availableUnits).toEqual({ BLANKET: 15, JACKET_ADULT: 8, JACKET_CHILD: 0 })
+    const cinderfold = res.items.find((p: any) => p.name.startsWith('Cinderfold'))
+    expect(cinderfold.availableUnits).toEqual({ BLANKET: 15, JACKET_ADULT: 8, JACKET_CHILD: 0 })
     expect(JSON.stringify(res)).not.toMatch(/GSI|"PK"|"SK"|entityType/)
   })
 
   it('lists bundles at a point and 404s an unknown one', async () => {
-    const res = await call('GET', `/points/${SEED_IDS.points.gulmohar}/bundles`, volunteer)
+    const res = await call('GET', `/points/${SEED_IDS.points.quillon}/bundles`, volunteer)
     expect(res.items.map((b: any) => b.label)).toEqual([
       'B-201',
       'B-202',
@@ -134,8 +134,8 @@ describe('read endpoints', () => {
 
   it('lists shelters with active needs and urgency', async () => {
     const res = await call('GET', '/shelters', volunteer)
-    const aasra = res.items.find((s: any) => s.name.startsWith('Aasra'))
-    expect(aasra).toMatchObject({ activeNeeds: 2, hasUrgent: true, unitsStillNeeded: 16 })
+    const thistledown = res.items.find((s: any) => s.name.startsWith('Thistledown'))
+    expect(thistledown).toMatchObject({ activeNeeds: 2, hasUrgent: true, unitsStillNeeded: 16 })
   })
 
   it('filters needs by status, priority and item type, with derived status', async () => {

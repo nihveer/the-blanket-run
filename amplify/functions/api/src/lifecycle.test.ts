@@ -205,8 +205,8 @@ describe('shelter changes its need mid-route', () => {
   it('never goes below what was already delivered', async () => {
     expect(
       await code(
-        patchNeed(azure, N.ujalaBlankets, {
-          expectedVersion: need(N.ujalaBlankets).version,
+        patchNeed(azure, N.kestrelBlankets, {
+          expectedVersion: need(N.kestrelBlankets).version,
           requested: 3,
         }),
       ),
@@ -260,34 +260,34 @@ describe('redirect or return a flagged run', () => {
     const c = await flagged()
     const res = await redirectOptions(asha, c.claimId)
     const items = res.data.items as { needId: string; priority: string }[]
-    expect(items.map((i) => i.needId)).toEqual([N.ujalaBlankets, N.aasraBlankets])
+    expect(items.map((i) => i.needId)).toEqual([N.kestrelBlankets, N.thistledownBlankets])
   })
 
   it('redirect moves the run to the new shelter and reserves there (scenario J)', async () => {
     const c = await flagged()
-    await redirectClaim(asha, c.claimId, N.aasraBlankets)
+    await redirectClaim(asha, c.claimId, N.thistledownBlankets)
     expect(claimRow(c.claimId)).toMatchObject({
       status: 'PICKED_UP',
-      needId: N.aasraBlankets,
+      needId: N.thistledownBlankets,
       originalNeedId: N.stationBlankets,
     })
     expect(claimRow(c.claimId).reviewReason).toBeUndefined()
-    expect(need(N.aasraBlankets)).toMatchObject({ reserved: 5, remaining: 5 })
+    expect(need(N.thistledownBlankets)).toMatchObject({ reserved: 5, remaining: 5 })
     await deliverClaim(asha, c.claimId)
-    expect(need(N.aasraBlankets).fulfilled).toBe(5)
+    expect(need(N.thistledownBlankets).fulfilled).toBe(5)
     expectConsistent()
   })
 
   it('redirect to a need without room is rejected and changes nothing', async () => {
     const c = await flagged()
-    await patchNeed(azure, N.aasraBlankets, {
-      expectedVersion: need(N.aasraBlankets).version,
+    await patchNeed(azure, N.thistledownBlankets, {
+      expectedVersion: need(N.thistledownBlankets).version,
       requested: 3,
     })
-    expect(await code(redirectClaim(asha, c.claimId, N.aasraBlankets))).toBe(
+    expect(await code(redirectClaim(asha, c.claimId, N.thistledownBlankets))).toBe(
       'NEED_CAPACITY_EXCEEDED',
     )
-    expect(await code(redirectClaim(asha, c.claimId, N.ujalaAdultJackets))).toBe(
+    expect(await code(redirectClaim(asha, c.claimId, N.kestrelAdultJackets))).toBe(
       'ITEM_TYPE_MISMATCH',
     )
     expect(claimRow(c.claimId).status).toBe('NEEDS_REVIEW')
@@ -336,7 +336,7 @@ describe('needs and bundles', () => {
   })
 
   it('creates bundles with unique labels even when two arrive at once', async () => {
-    const input = { pointId: SEED_IDS.points.kohra, itemType: 'BLANKET' as const, quantity: 5 }
+    const input = { pointId: SEED_IDS.points.cinderfold, itemType: 'BLANKET' as const, quantity: 5 }
     const [a, b] = await Promise.all([createBundle(azure, input), createBundle(azure, input)])
     const la = (a.data.bundle as Bundle).label
     const lb = (b.data.bundle as Bundle).label
@@ -411,7 +411,7 @@ describe('stress: random mix of every operation keeps the books balanced', () =>
       } else {
         await safe(
           createBundle(azure, {
-            pointId: SEED_IDS.points.sunrise,
+            pointId: SEED_IDS.points.brambleford,
             itemType: 'BLANKET',
             quantity: 5,
           }),

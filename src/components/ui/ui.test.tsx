@@ -32,7 +32,7 @@ describe('ui primitives', () => {
     render(
       <BundleTag
         code="B-104"
-        meta="5 blankets · Kohra → Ujala"
+        meta="5 blankets · Cinderfold → Kestrel"
         stamp={{ tone: 'claimed', label: 'Claimed · Asha' }}
       />,
     )

@@ -119,7 +119,7 @@ describe('claiming a bundle', () => {
   })
 
   it('rejects mismatched item types, unknown ids and cancelled needs', async () => {
-    await expect(claim(B('B-301'), N.aasraChildJackets)).rejects.toMatchObject({
+    await expect(claim(B('B-301'), N.thistledownChildJackets)).rejects.toMatchObject({
       code: 'ITEM_TYPE_MISMATCH',
       status: 400,
     })
@@ -139,10 +139,10 @@ describe('claiming a bundle', () => {
   })
 
   it('refuses a bundle that is already in transit or delivered', async () => {
-    await expect(claim(B('B-203'), N.aasraChildJackets)).rejects.toMatchObject({
+    await expect(claim(B('B-203'), N.thistledownChildJackets)).rejects.toMatchObject({
       code: 'BUNDLE_NOT_AVAILABLE',
     })
-    await expect(claim(B('B-102'), N.ujalaBlankets)).rejects.toMatchObject({
+    await expect(claim(B('B-102'), N.kestrelBlankets)).rejects.toMatchObject({
       code: 'BUNDLE_NOT_AVAILABLE',
     })
   })
@@ -273,9 +273,9 @@ describe('releasing a claim', () => {
       code: 'INVALID_TRANSITION',
       status: 409,
     })
-    // Seed run already picked up by Meera: goods are in a car, so release is not allowed.
+    // Seed run already picked up by Tamsin: goods are in a car, so release is not allowed.
     await expect(
-      releaseClaim(actor('seed-meera', 'Meera'), SEED_IDS.claims.inTransit),
+      releaseClaim(actor('seed-tamsin', 'Tamsin'), SEED_IDS.claims.inTransit),
     ).rejects.toMatchObject({ code: 'INVALID_TRANSITION' })
     await expect(releaseClaim(asha, '00000000-0000-4000-8000-0000000000ff')).rejects.toMatchObject({
       code: 'NOT_FOUND',

@@ -15,13 +15,13 @@ import type {
 const uid = (n: number) => `00000000-0000-4000-8000-${n.toString(16).padStart(12, '0')}`
 
 export const SEED_IDS = {
-  points: { kohra: uid(0x101), gulmohar: uid(0x102), sunrise: uid(0x103) },
-  shelters: { ujala: uid(0x201), aasra: uid(0x202), station: uid(0x203) },
+  points: { cinderfold: uid(0x101), quillon: uid(0x102), brambleford: uid(0x103) },
+  shelters: { kestrel: uid(0x201), thistledown: uid(0x202), station: uid(0x203) },
   needs: {
-    ujalaBlankets: uid(0x401),
-    ujalaAdultJackets: uid(0x402),
-    aasraChildJackets: uid(0x403),
-    aasraBlankets: uid(0x404),
+    kestrelBlankets: uid(0x401),
+    kestrelAdultJackets: uid(0x402),
+    thistledownChildJackets: uid(0x403),
+    thistledownBlankets: uid(0x404),
     stationBlankets: uid(0x405),
   },
   claims: { delivered: uid(0x501), inTransit: uid(0x502) },
@@ -29,7 +29,7 @@ export const SEED_IDS = {
   contestedBundle: uid(0x30d),
 } as const
 
-export const SEED_VOLUNTEER = { id: 'seed-meera', name: 'Meera' } as const
+export const SEED_VOLUNTEER = { id: 'seed-tamsin', name: 'Tamsin' } as const
 
 export interface SeedData {
   points: CollectionPoint[]
@@ -46,25 +46,25 @@ export function buildSeed(now: Date = new Date()): SeedData {
 
   const points: CollectionPoint[] = [
     {
-      pointId: SEED_IDS.points.kohra,
-      name: 'Kohra Community Hall',
-      areaLabel: 'Kohra (fictional)',
+      pointId: SEED_IDS.points.cinderfold,
+      name: 'Cinderfold Community Hall',
+      areaLabel: 'Cinderfold (fictional)',
       lat: 28.612,
       lng: 77.205,
       createdAt: created,
     },
     {
-      pointId: SEED_IDS.points.gulmohar,
-      name: "Gulmohar Residents' Office",
-      areaLabel: 'Gulmohar Park (fictional)',
+      pointId: SEED_IDS.points.quillon,
+      name: "Quillon Residents' Office",
+      areaLabel: 'Quillon Park (fictional)',
       lat: 28.585,
       lng: 77.23,
       createdAt: created,
     },
     {
-      pointId: SEED_IDS.points.sunrise,
-      name: 'Sunrise College NSS Room',
-      areaLabel: 'Sunrise Campus (fictional)',
+      pointId: SEED_IDS.points.brambleford,
+      name: 'Brambleford College NSS Room',
+      areaLabel: 'Brambleford Campus (fictional)',
       lat: 28.64,
       lng: 77.18,
       createdAt: created,
@@ -73,25 +73,25 @@ export function buildSeed(now: Date = new Date()): SeedData {
 
   const shelters: Shelter[] = [
     {
-      shelterId: SEED_IDS.shelters.ujala,
-      name: 'Ujala Night Shelter',
-      areaLabel: 'Ujala Chowk (fictional)',
+      shelterId: SEED_IDS.shelters.kestrel,
+      name: 'Kestrel Night Shelter',
+      areaLabel: 'Kestrel Chowk (fictional)',
       lat: 28.65,
       lng: 77.23,
       createdAt: created,
     },
     {
-      shelterId: SEED_IDS.shelters.aasra,
-      name: 'Aasra Family Shelter',
-      areaLabel: 'Aasra Nagar (fictional)',
+      shelterId: SEED_IDS.shelters.thistledown,
+      name: 'Thistledown Family Shelter',
+      areaLabel: 'Thistledown Nagar (fictional)',
       lat: 28.598,
       lng: 77.16,
       createdAt: created,
     },
     {
       shelterId: SEED_IDS.shelters.station,
-      name: 'Station Road Rain Basera',
-      areaLabel: 'Station Road (fictional)',
+      name: 'Ferrymoor Ghat Night Basera',
+      areaLabel: 'Ferrymoor Ghat (fictional)',
       lat: 28.57,
       lng: 77.2,
       createdAt: created,
@@ -106,20 +106,20 @@ export function buildSeed(now: Date = new Date()): SeedData {
     qty: number,
   ]
   const bundleSeeds: BundleSeed[] = [
-    [0x301, 'B-101', 'kohra', 'BLANKET', 5],
-    [0x302, 'B-102', 'kohra', 'BLANKET', 5],
-    [0x303, 'B-103', 'kohra', 'BLANKET', 5],
-    [0x304, 'B-104', 'kohra', 'BLANKET', 5],
-    [0x305, 'B-105', 'kohra', 'JACKET_ADULT', 4],
-    [0x306, 'B-106', 'kohra', 'JACKET_ADULT', 4],
-    [0x307, 'B-201', 'gulmohar', 'BLANKET', 5],
-    [0x308, 'B-202', 'gulmohar', 'BLANKET', 5],
-    [0x309, 'B-203', 'gulmohar', 'JACKET_CHILD', 3],
-    [0x30a, 'B-204', 'gulmohar', 'JACKET_CHILD', 3],
-    [0x30b, 'B-205', 'gulmohar', 'JACKET_CHILD', 3],
-    [0x30c, 'B-302', 'sunrise', 'JACKET_ADULT', 4],
-    [0x30d, 'B-301', 'sunrise', 'BLANKET', 5], // contested bundle
-    [0x30e, 'B-303', 'sunrise', 'JACKET_ADULT', 4],
+    [0x301, 'B-101', 'cinderfold', 'BLANKET', 5],
+    [0x302, 'B-102', 'cinderfold', 'BLANKET', 5],
+    [0x303, 'B-103', 'cinderfold', 'BLANKET', 5],
+    [0x304, 'B-104', 'cinderfold', 'BLANKET', 5],
+    [0x305, 'B-105', 'cinderfold', 'JACKET_ADULT', 4],
+    [0x306, 'B-106', 'cinderfold', 'JACKET_ADULT', 4],
+    [0x307, 'B-201', 'quillon', 'BLANKET', 5],
+    [0x308, 'B-202', 'quillon', 'BLANKET', 5],
+    [0x309, 'B-203', 'quillon', 'JACKET_CHILD', 3],
+    [0x30a, 'B-204', 'quillon', 'JACKET_CHILD', 3],
+    [0x30b, 'B-205', 'quillon', 'JACKET_CHILD', 3],
+    [0x30c, 'B-302', 'brambleford', 'JACKET_ADULT', 4],
+    [0x30d, 'B-301', 'brambleford', 'BLANKET', 5], // contested bundle
+    [0x30e, 'B-303', 'brambleford', 'JACKET_ADULT', 4],
   ]
   const bundles: Bundle[] = bundleSeeds.map(([n, label, point, itemType, quantity]) => ({
     bundleId: uid(n),
@@ -160,10 +160,10 @@ export function buildSeed(now: Date = new Date()): SeedData {
   const N = SEED_IDS.needs
   const S = SEED_IDS.shelters
   const needs: ShelterNeed[] = [
-    need(N.ujalaBlankets, S.ujala, 'BLANKET', 'URGENT', 20, 5, 0, 2),
-    need(N.ujalaAdultJackets, S.ujala, 'JACKET_ADULT', 'HIGH', 8, 0, 0, 1),
-    need(N.aasraChildJackets, S.aasra, 'JACKET_CHILD', 'URGENT', 9, 0, 3, 2),
-    need(N.aasraBlankets, S.aasra, 'BLANKET', 'NORMAL', 10, 0, 0, 1),
+    need(N.kestrelBlankets, S.kestrel, 'BLANKET', 'URGENT', 20, 5, 0, 2),
+    need(N.kestrelAdultJackets, S.kestrel, 'JACKET_ADULT', 'HIGH', 8, 0, 0, 1),
+    need(N.thistledownChildJackets, S.thistledown, 'JACKET_CHILD', 'URGENT', 9, 0, 3, 2),
+    need(N.thistledownBlankets, S.thistledown, 'BLANKET', 'NORMAL', 10, 0, 0, 1),
     need(N.stationBlankets, S.station, 'BLANKET', 'HIGH', 15, 0, 0, 1),
   ]
 
@@ -184,8 +184,8 @@ export function buildSeed(now: Date = new Date()): SeedData {
       claimId: SEED_IDS.claims.delivered,
       bundleId: delivered.bundleId,
       pointId: delivered.pointId,
-      needId: N.ujalaBlankets,
-      shelterId: S.ujala,
+      needId: N.kestrelBlankets,
+      shelterId: S.kestrel,
       itemType: 'BLANKET',
       quantity: 5,
       volunteerId: SEED_VOLUNTEER.id,
@@ -202,8 +202,8 @@ export function buildSeed(now: Date = new Date()): SeedData {
       claimId: SEED_IDS.claims.inTransit,
       bundleId: inTransit.bundleId,
       pointId: inTransit.pointId,
-      needId: N.aasraChildJackets,
-      shelterId: S.aasra,
+      needId: N.thistledownChildJackets,
+      shelterId: S.thistledown,
       itemType: 'JACKET_CHILD',
       quantity: 3,
       volunteerId: SEED_VOLUNTEER.id,
@@ -224,7 +224,7 @@ export function buildSeed(now: Date = new Date()): SeedData {
     summary: string,
     entityIds: Record<string, string>,
     actor: Pick<ActivityEvent, 'actorName' | 'actorRole'> = {
-      actorName: 'Meera',
+      actorName: 'Tamsin',
       actorRole: 'VOLUNTEER',
     },
   ): ActivityEvent => ({
@@ -241,25 +241,31 @@ export function buildSeed(now: Date = new Date()): SeedData {
       1,
       'NEED_CREATED',
       170,
-      'Ujala Night Shelter asked for 20 blankets (urgent).',
-      { needId: N.ujalaBlankets },
+      'Kestrel Night Shelter asked for 20 blankets (urgent).',
+      { needId: N.kestrelBlankets },
       coord,
     ),
-    ev(2, 'CLAIM_CREATED', 110, 'Meera claimed B-102 (5 blankets) for Ujala Night Shelter.', {
+    ev(2, 'CLAIM_CREATED', 110, 'Tamsin claimed B-102 (5 blankets) for Kestrel Night Shelter.', {
       claimId: SEED_IDS.claims.delivered,
       bundleId: delivered.bundleId,
     }),
-    ev(3, 'CLAIM_PICKED_UP', 80, 'Meera picked up B-102 at Kohra Community Hall.', {
+    ev(3, 'CLAIM_PICKED_UP', 80, 'Tamsin picked up B-102 at Cinderfold Community Hall.', {
       claimId: SEED_IDS.claims.delivered,
     }),
-    ev(4, 'CLAIM_DELIVERED', 50, 'Meera delivered B-102 to Ujala Night Shelter.', {
+    ev(4, 'CLAIM_DELIVERED', 50, 'Tamsin delivered B-102 to Kestrel Night Shelter.', {
       claimId: SEED_IDS.claims.delivered,
     }),
-    ev(5, 'CLAIM_CREATED', 45, 'Meera claimed B-203 (3 child jackets) for Aasra Family Shelter.', {
-      claimId: SEED_IDS.claims.inTransit,
-      bundleId: inTransit.bundleId,
-    }),
-    ev(6, 'CLAIM_PICKED_UP', 20, "Meera picked up B-203 at Gulmohar Residents' Office.", {
+    ev(
+      5,
+      'CLAIM_CREATED',
+      45,
+      'Tamsin claimed B-203 (3 child jackets) for Thistledown Family Shelter.',
+      {
+        claimId: SEED_IDS.claims.inTransit,
+        bundleId: inTransit.bundleId,
+      },
+    ),
+    ev(6, 'CLAIM_PICKED_UP', 20, "Tamsin picked up B-203 at Quillon Residents' Office.", {
       claimId: SEED_IDS.claims.inTransit,
     }),
   ]
