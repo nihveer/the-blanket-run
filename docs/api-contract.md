@@ -15,33 +15,33 @@ REST API on API Gateway, stage `prod`, one Lambda (`blanket-run-api`) behind a `
 
 ## Routes
 
-| Method and path | Role | Purpose | Status |
-|---|---|---|---|
-| GET `/health` | any | `{ ok, region, tableReachable }` | Phase 2 |
-| GET `/me` | any | `{ volunteerId, name, isCoordinator }` | Phase 2 |
-| GET `/dashboard` | any | KPIs, urgent needs, recent activity | Phase 4 |
-| GET `/points` | any | collection points with available units per type | Phase 4 |
-| GET `/points/{id}/bundles` | any | all bundles at a point | Phase 4 |
-| POST `/bundles` | coordinator | create a bundle | Phase 6 |
-| POST `/bundles/{id}/retire` | coordinator | retire an AVAILABLE bundle (`expectedVersion`) | Phase 6 |
-| GET `/shelters` | any | shelters with active-need counts | Phase 4 |
-| GET `/needs?status=&priority=&itemType=&shelterId=` | any | needs with derived status | Phase 4 |
-| POST `/needs` | coordinator | create a need | Phase 6 |
-| PATCH `/needs/{id}` | coordinator | edit or cancel; `dryRun` returns the plan | Phase 6 |
-| GET `/opportunities?itemType=` | any | compatible AVAILABLE bundles per need with `remaining > 0`; not a lock | Phase 4 |
-| POST `/claims` | volunteer | claim a bundle for a need | Phase 5 |
-| GET `/claims/mine` | any | my runs, newest first | Phase 4 |
-| GET `/claims/active?status=` | coordinator | board; `NEEDS_REVIEW` for the queue | Phase 4 |
-| GET `/claims/{id}` | owner or coordinator | run with timeline | Phase 4 |
-| POST `/claims/{id}/release` | owner or coordinator | release before pickup | Phase 5 |
-| POST `/claims/{id}/pickup` | owner | mark picked up | Phase 6 |
-| POST `/claims/{id}/deliver` | owner | mark delivered (idempotent) | Phase 6 |
-| GET `/claims/{id}/redirect-options` | owner or coordinator | ranked compatible needs | Phase 6 |
-| POST `/claims/{id}/redirect` | owner or coordinator | redirect to `targetNeedId` | Phase 6 |
-| POST `/claims/{id}/return` | owner or coordinator | return goods to the point | Phase 6 |
-| GET `/activity?entityId=` | any | feed or one entity's timeline | Phase 4 |
-| POST `/admin/reset-demo` | coordinator, `DEMO_MODE` | wipe and reseed; body `{ "confirm": "RESET DEMO DATA" }` | Phase 4 |
-| POST `/admin/race-lab` | coordinator, `DEMO_MODE` | N concurrent simulated claims, then release the winner | Phase 8 |
+| Method and path                                     | Role                     | Purpose                                                                | Status  |
+| --------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------- | ------- |
+| GET `/health`                                       | any                      | `{ ok, region, tableReachable }`                                       | Phase 2 |
+| GET `/me`                                           | any                      | `{ volunteerId, name, isCoordinator }`                                 | Phase 2 |
+| GET `/dashboard`                                    | any                      | KPIs, urgent needs, recent activity                                    | Phase 4 |
+| GET `/points`                                       | any                      | collection points with available units per type                        | Phase 4 |
+| GET `/points/{id}/bundles`                          | any                      | all bundles at a point                                                 | Phase 4 |
+| POST `/bundles`                                     | coordinator              | create a bundle                                                        | Phase 6 |
+| POST `/bundles/{id}/retire`                         | coordinator              | retire an AVAILABLE bundle (`expectedVersion`)                         | Phase 6 |
+| GET `/shelters`                                     | any                      | shelters with active-need counts                                       | Phase 4 |
+| GET `/needs?status=&priority=&itemType=&shelterId=` | any                      | needs with derived status                                              | Phase 4 |
+| POST `/needs`                                       | coordinator              | create a need                                                          | Phase 6 |
+| PATCH `/needs/{id}`                                 | coordinator              | edit or cancel; `dryRun` returns the plan                              | Phase 6 |
+| GET `/opportunities?itemType=`                      | any                      | compatible AVAILABLE bundles per need with `remaining > 0`; not a lock | Phase 4 |
+| POST `/claims`                                      | volunteer                | claim a bundle for a need                                              | Phase 5 |
+| GET `/claims/mine`                                  | any                      | my runs, newest first                                                  | Phase 4 |
+| GET `/claims/active?status=`                        | coordinator              | board; `NEEDS_REVIEW` for the queue                                    | Phase 4 |
+| GET `/claims/{id}`                                  | owner or coordinator     | run with timeline                                                      | Phase 4 |
+| POST `/claims/{id}/release`                         | owner or coordinator     | release before pickup                                                  | Phase 5 |
+| POST `/claims/{id}/pickup`                          | owner                    | mark picked up                                                         | Phase 6 |
+| POST `/claims/{id}/deliver`                         | owner                    | mark delivered (idempotent)                                            | Phase 6 |
+| GET `/claims/{id}/redirect-options`                 | owner or coordinator     | ranked compatible needs                                                | Phase 6 |
+| POST `/claims/{id}/redirect`                        | owner or coordinator     | redirect to `targetNeedId`                                             | Phase 6 |
+| POST `/claims/{id}/return`                          | owner or coordinator     | return goods to the point                                              | Phase 6 |
+| GET `/activity?entityId=`                           | any                      | feed or one entity's timeline                                          | Phase 4 |
+| POST `/admin/reset-demo`                            | coordinator, `DEMO_MODE` | wipe and reseed; body `{ "confirm": "RESET DEMO DATA" }`               | Phase 4 |
+| POST `/admin/race-lab`                              | coordinator, `DEMO_MODE` | N concurrent simulated claims, then release the winner                 | Phase 8 |
 
 ## Request bodies
 
@@ -54,34 +54,34 @@ REST API on API Gateway, stage `prod`, one Lambda (`blanket-run-api`) behind a `
 
 ## Error codes
 
-| Code | HTTP | When |
-|---|---|---|
-| `VALIDATION_FAILED` | 400 | malformed JSON, unknown enum, negative or fractional quantity, unknown key |
-| `ITEM_TYPE_MISMATCH` | 400 | the bundle's item type differs from the need's |
-| `NEED_BELOW_DELIVERED` | 400 | need reduced below what is already delivered (`details.minimum`) |
-| `UNAUTHENTICATED` | 401 | missing or invalid token |
-| `FORBIDDEN` | 403 | coordinator-only action by a volunteer, or another volunteer's run |
-| `NOT_FOUND` | 404 | unknown id or route |
-| `METHOD_NOT_ALLOWED` | 405 | known path, wrong method |
-| `BUNDLE_NOT_AVAILABLE` | 409 | the bundle was just claimed by someone else |
-| `NEED_CAPACITY_EXCEEDED` | 409 | the need no longer has room for that bundle |
-| `NEED_NOT_ACTIVE` | 409 | the need is cancelled or fulfilled |
-| `INVALID_TRANSITION` | 409 | the run or bundle is not in a state that allows the step (`details.from`, `details.to`) |
-| `VERSION_CONFLICT` | 409 | `expectedVersion` is stale |
-| `IDEMPOTENCY_KEY_REUSED` | 409 | the key was used for a different request |
-| `RATE_LIMITED` | 429 | API Gateway throttling |
-| `INTERNAL` | 500 | unexpected; generic message, details only in CloudWatch |
+| Code                     | HTTP | When                                                                                    |
+| ------------------------ | ---- | --------------------------------------------------------------------------------------- |
+| `VALIDATION_FAILED`      | 400  | malformed JSON, unknown enum, negative or fractional quantity, unknown key              |
+| `ITEM_TYPE_MISMATCH`     | 400  | the bundle's item type differs from the need's                                          |
+| `NEED_BELOW_DELIVERED`   | 400  | need reduced below what is already delivered (`details.minimum`)                        |
+| `UNAUTHENTICATED`        | 401  | missing or invalid token                                                                |
+| `FORBIDDEN`              | 403  | coordinator-only action by a volunteer, or another volunteer's run                      |
+| `NOT_FOUND`              | 404  | unknown id or route                                                                     |
+| `METHOD_NOT_ALLOWED`     | 405  | known path, wrong method                                                                |
+| `BUNDLE_NOT_AVAILABLE`   | 409  | the bundle was just claimed by someone else                                             |
+| `NEED_CAPACITY_EXCEEDED` | 409  | the need no longer has room for that bundle                                             |
+| `NEED_NOT_ACTIVE`        | 409  | the need is cancelled or fulfilled                                                      |
+| `INVALID_TRANSITION`     | 409  | the run or bundle is not in a state that allows the step (`details.from`, `details.to`) |
+| `VERSION_CONFLICT`       | 409  | `expectedVersion` is stale                                                              |
+| `IDEMPOTENCY_KEY_REUSED` | 409  | the key was used for a different request                                                |
+| `RATE_LIMITED`           | 429  | API Gateway throttling                                                                  |
+| `INTERNAL`               | 500  | unexpected; generic message, details only in CloudWatch                                 |
 
 Codes, statuses and default wording live in `shared/errors.ts` so the UI and the Lambda stay in sync.
 
 ## Frontend handling
 
-| Status | UI behaviour |
-|---|---|
-| 401 | sign-in prompt |
-| 403 | "Only coordinators can do that." |
-| 409 | conflict callout with the server message, affected lists refetched |
-| 429 | "Slow down for a moment" |
-| 5xx or network | retry banner with the `requestId` |
+| Status         | UI behaviour                                                       |
+| -------------- | ------------------------------------------------------------------ |
+| 401            | sign-in prompt                                                     |
+| 403            | "Only coordinators can do that."                                   |
+| 409            | conflict callout with the server message, affected lists refetched |
+| 429            | "Slow down for a moment"                                           |
+| 5xx or network | retry banner with the `requestId`                                  |
 
 The UI never changes stock or claim state optimistically: it updates only after the server confirms.

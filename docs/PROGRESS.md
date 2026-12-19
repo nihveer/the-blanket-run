@@ -30,6 +30,12 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 
 ## Log
 
+### submission-writer · Phase 10 · README, write-up, demo script
+
+Done: `README.md`, `docs/writeup.md`, `docs/demo-script.md`, `docs/architecture.md` (Mermaid), `CREDITS.md`, `LICENSE`. Video link, live URL and screenshots are placeholders until the owner records and verifies them.
+IMPORTANT: the hosting build does NOT deploy the backend. Production backend still runs the Phase 6 code until `npx ampx sandbox --once --identifier prod --outputs-out-dir <temp dir> --profile blanketrun` is run (needs owner approval). Race Lab and the coordinator-first validation fix are not live on production before that.
+Open: owner records the video, verifies the live loop, submits the form before 23:59 IST.
+
 ### frontend-engineer + domain-engineer + ux-designer · Phase 8 · Race Lab, trace panel, polish
 
 Done: `POST /admin/race-lab` (`raceLab.ts`: N concurrent `createClaim` calls as synthetic `Racer N`, coordinator + DEMO_MODE only, winner released afterwards, one 🧪 Simulation activity entry, no per-loser feed spam). Stale claims on a non-AVAILABLE bundle now go to DynamoDB instead of being pre-rejected, so the 409 trace shows the real failed transaction item. Error responses now carry `meta.trace` and `durationMs`. Fixed a mojibake separator in trace details. UI: Race Lab page (need/bundle pickers, slider 2-10, animated result rows, condition expression, honest copy) and the "Under the hood" drawer (header switch, off by default, last 10 calls with method, route, status, requestId, ms and trace lines; "ConditionalCheckFailed at item N"). Header wraps on mobile; trace toggle shortens under 640 px.

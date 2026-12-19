@@ -4,15 +4,15 @@ Source of truth for Phases 4-6. Code mirrors this: `shared/domain/*` (types, sta
 
 ## 1. Entities
 
-| Entity | Key fields |
-|---|---|
-| CollectionPoint | `pointId`, `name`, `areaLabel`, `lat`, `lng` |
-| Shelter | `shelterId`, `name`, `areaLabel`, `lat`, `lng` (aggregate data only, no resident data) |
-| Bundle | `bundleId`, `label` (`B-301`), `pointId`, `itemType`, `quantity` (1-20), `status`, `claimId?`, `version` |
-| ShelterNeed | `needId`, `shelterId`, `itemType`, `priority`, `requested`, `reserved`, `fulfilled`, `remaining`, `isCancelled`, `note?`, `version` |
-| Claim ("run") | `claimId`, `bundleId`, `pointId`, `needId`, `shelterId`, `itemType`, `quantity`, `volunteerId` (Cognito `sub`), `volunteerName` (first name), `status`, `reviewReason?`, `originalNeedId?`, `isSimulation`, timestamps, `version` |
-| ActivityEvent | `eventId`, `type`, `actorName`, `actorRole`, `entityIds`, `summary`, `occurredAt` (append-only) |
-| Idempotency record | `volunteerId`, `key`, `requestHash`, `claimId`, `expiresAt` (+48 h TTL) |
+| Entity             | Key fields                                                                                                                                                                                                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CollectionPoint    | `pointId`, `name`, `areaLabel`, `lat`, `lng`                                                                                                                                                                                      |
+| Shelter            | `shelterId`, `name`, `areaLabel`, `lat`, `lng` (aggregate data only, no resident data)                                                                                                                                            |
+| Bundle             | `bundleId`, `label` (`B-301`), `pointId`, `itemType`, `quantity` (1-20), `status`, `claimId?`, `version`                                                                                                                          |
+| ShelterNeed        | `needId`, `shelterId`, `itemType`, `priority`, `requested`, `reserved`, `fulfilled`, `remaining`, `isCancelled`, `note?`, `version`                                                                                               |
+| Claim ("run")      | `claimId`, `bundleId`, `pointId`, `needId`, `shelterId`, `itemType`, `quantity`, `volunteerId` (Cognito `sub`), `volunteerName` (first name), `status`, `reviewReason?`, `originalNeedId?`, `isSimulation`, timestamps, `version` |
+| ActivityEvent      | `eventId`, `type`, `actorName`, `actorRole`, `entityIds`, `summary`, `occurredAt` (append-only)                                                                                                                                   |
+| Idempotency record | `volunteerId`, `key`, `requestHash`, `claimId`, `expiresAt` (+48 h TTL)                                                                                                                                                           |
 
 Item types: `BLANKET`, `JACKET_ADULT`, `JACKET_CHILD`. Priorities: `URGENT` (rank 1), `HIGH` (2), `NORMAL` (3).
 
@@ -35,12 +35,12 @@ Claims in `NEEDS_REVIEW` are **detached**: they do not count toward `reserved`. 
 
 For every bundle: at most one active claim (CLAIMED, PICKED_UP or NEEDS_REVIEW), and `status`/`claimId` agree with it:
 
-| Bundle status | Claim it points at |
-|---|---|
-| AVAILABLE, RETIRED | none (`claimId` absent) |
-| RESERVED | CLAIMED |
-| IN_TRANSIT | PICKED_UP or NEEDS_REVIEW |
-| DELIVERED | DELIVERED |
+| Bundle status      | Claim it points at        |
+| ------------------ | ------------------------- |
+| AVAILABLE, RETIRED | none (`claimId` absent)   |
+| RESERVED           | CLAIMED                   |
+| IN_TRANSIT         | PICKED_UP or NEEDS_REVIEW |
+| DELIVERED          | DELIVERED                 |
 
 `checkInvariants()` in `shared/domain/checkInvariants.ts` verifies all of this. It runs in unit tests, after seeding, and after every integration test.
 
@@ -52,16 +52,16 @@ Code: `shared/domain/stateMachines.ts`. Anything not listed is rejected with `40
 
 ### Claim
 
-| From | To | Trigger | Actor |
-|---|---|---|---|
-| (none) | CLAIMED | claim | volunteer |
-| CLAIMED | PICKED_UP | pickup | claim owner |
-| CLAIMED | RELEASED | release | claim owner or coordinator |
-| CLAIMED | AUTO_RELEASED | need reduced or cancelled | system, inside the coordinator's need edit |
-| PICKED_UP | DELIVERED | deliver | claim owner |
-| PICKED_UP | NEEDS_REVIEW | need reduced or cancelled | system |
-| NEEDS_REVIEW | PICKED_UP | redirect to another need (or restore) | claim owner or coordinator |
-| NEEDS_REVIEW | RETURNED | return goods to the collection point | claim owner or coordinator |
+| From         | To            | Trigger                               | Actor                                      |
+| ------------ | ------------- | ------------------------------------- | ------------------------------------------ |
+| (none)       | CLAIMED       | claim                                 | volunteer                                  |
+| CLAIMED      | PICKED_UP     | pickup                                | claim owner                                |
+| CLAIMED      | RELEASED      | release                               | claim owner or coordinator                 |
+| CLAIMED      | AUTO_RELEASED | need reduced or cancelled             | system, inside the coordinator's need edit |
+| PICKED_UP    | DELIVERED     | deliver                               | claim owner                                |
+| PICKED_UP    | NEEDS_REVIEW  | need reduced or cancelled             | system                                     |
+| NEEDS_REVIEW | PICKED_UP     | redirect to another need (or restore) | claim owner or coordinator                 |
+| NEEDS_REVIEW | RETURNED      | return goods to the collection point  | claim owner or coordinator                 |
 
 Terminal: DELIVERED, RELEASED, AUTO_RELEASED, RETURNED.
 
@@ -73,34 +73,34 @@ Terminal: DELIVERED, RELEASED, AUTO_RELEASED, RETURNED.
 
 Table: one table, `PAY_PER_REQUEST`. Keys `PK` (S) and `SK` (S). Three GSIs (`GSI1`, `GSI2`, `GSI3`, each with `GSInPK`/`GSInSK`, projection ALL). TTL attribute `expiresAt` is used only to clean up idempotency records and is never relied on for correctness.
 
-| Entity | PK | SK | GSI1 | GSI2 | GSI3 |
-|---|---|---|---|---|---|
-| CollectionPoint | `POINT#<id>` | `META` | `POINTS` / name | none | none |
-| Shelter | `SHELTER#<id>` | `META` | `SHELTERS` / name | none | none |
-| Bundle | `BUNDLE#<id>` | `META` | `POINT#<pointId>` / `BUNDLE#<label>` | **sparse**, only while AVAILABLE: `AVAIL#<itemType>` / `<pointId>#<label>` | none |
-| ShelterNeed | `NEED#<id>` | `META` | `SHELTER#<shelterId>` / `NEED#<createdAt>` | **sparse**, only while not cancelled: `ACTIVE_NEEDS` / `<priorityRank>#<createdAt>` | none |
-| Claim | `CLAIM#<id>` | `META` | `VOLUNTEER#<sub>` / `CLAIM#<createdAt>` | `NEED#<needId>` / `CLAIM#<createdAt>` | **sparse**, only while CLAIMED, PICKED_UP or NEEDS_REVIEW: `ACTIVE_CLAIMS` / `<status>#<createdAt>` |
-| ActivityEvent | `ACT#<id>` | `META` | `FEED` / `<occurredAt>#<id>` | `ENTITY#<claimId or needId>` / `<occurredAt>` | none |
-| Idempotency | `IDEMP#<sub>#<key>` | `META` | none | none | none |
+| Entity          | PK                  | SK     | GSI1                                       | GSI2                                                                                | GSI3                                                                                                |
+| --------------- | ------------------- | ------ | ------------------------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| CollectionPoint | `POINT#<id>`        | `META` | `POINTS` / name                            | none                                                                                | none                                                                                                |
+| Shelter         | `SHELTER#<id>`      | `META` | `SHELTERS` / name                          | none                                                                                | none                                                                                                |
+| Bundle          | `BUNDLE#<id>`       | `META` | `POINT#<pointId>` / `BUNDLE#<label>`       | **sparse**, only while AVAILABLE: `AVAIL#<itemType>` / `<pointId>#<label>`          | none                                                                                                |
+| ShelterNeed     | `NEED#<id>`         | `META` | `SHELTER#<shelterId>` / `NEED#<createdAt>` | **sparse**, only while not cancelled: `ACTIVE_NEEDS` / `<priorityRank>#<createdAt>` | none                                                                                                |
+| Claim           | `CLAIM#<id>`        | `META` | `VOLUNTEER#<sub>` / `CLAIM#<createdAt>`    | `NEED#<needId>` / `CLAIM#<createdAt>`                                               | **sparse**, only while CLAIMED, PICKED_UP or NEEDS_REVIEW: `ACTIVE_CLAIMS` / `<status>#<createdAt>` |
+| ActivityEvent   | `ACT#<id>`          | `META` | `FEED` / `<occurredAt>#<id>`               | `ENTITY#<claimId or needId>` / `<occurredAt>`                                       | none                                                                                                |
+| Idempotency     | `IDEMP#<sub>#<key>` | `META` | none                                       | none                                                                                | none                                                                                                |
 
 Sparse-index mechanics: set the GSI attributes when an item enters the state, and `REMOVE` them in the same `UpdateExpression` when it leaves. "Available" literally is index membership.
 
 ### Access patterns (no scans in user flows)
 
-| # | Pattern | Query |
-|---|---|---|
-| 1 | List collection points | GSI1 `POINTS` |
-| 2 | Bundles at a point | GSI1 `POINT#<id>` |
-| 3 | Available bundles of a type | GSI2 `AVAIL#<type>` |
-| 4 | List shelters | GSI1 `SHELTERS` |
-| 5 | Needs of a shelter | GSI1 `SHELTER#<id>` |
-| 6 | Active needs by priority | GSI2 `ACTIVE_NEEDS` |
-| 7 | My runs | GSI1 `VOLUNTEER#<sub>` |
-| 8 | Claims attached to a need | GSI2 `NEED#<id>` |
-| 9 | Coordinator board / review queue | GSI3 `ACTIVE_CLAIMS` (`begins_with NEEDS_REVIEW#` for the queue) |
-| 10 | Activity feed | GSI1 `FEED`, newest first, with `Limit` and a cursor |
-| 11 | One run's timeline | GSI2 `ENTITY#<claimId>` |
-| 12 | Any entity by id | `GetItem` on `PK`, `SK = META` (strongly consistent) |
+| #   | Pattern                          | Query                                                            |
+| --- | -------------------------------- | ---------------------------------------------------------------- |
+| 1   | List collection points           | GSI1 `POINTS`                                                    |
+| 2   | Bundles at a point               | GSI1 `POINT#<id>`                                                |
+| 3   | Available bundles of a type      | GSI2 `AVAIL#<type>`                                              |
+| 4   | List shelters                    | GSI1 `SHELTERS`                                                  |
+| 5   | Needs of a shelter               | GSI1 `SHELTER#<id>`                                              |
+| 6   | Active needs by priority         | GSI2 `ACTIVE_NEEDS`                                              |
+| 7   | My runs                          | GSI1 `VOLUNTEER#<sub>`                                           |
+| 8   | Claims attached to a need        | GSI2 `NEED#<id>`                                                 |
+| 9   | Coordinator board / review queue | GSI3 `ACTIVE_CLAIMS` (`begins_with NEEDS_REVIEW#` for the queue) |
+| 10  | Activity feed                    | GSI1 `FEED`, newest first, with `Limit` and a cursor             |
+| 11  | One run's timeline               | GSI2 `ENTITY#<claimId>`                                          |
+| 12  | Any entity by id                 | `GetItem` on `PK`, `SK = META` (strongly consistent)             |
 
 The only scan is the guarded demo reset, a bounded delete of a table that holds fewer than 200 items. It is coordinator-only, requires `DEMO_MODE`, and needs a typed confirmation.
 
@@ -128,13 +128,13 @@ Cancellation mapping: item 0 -> `409 BUNDLE_NOT_AVAILABLE`; item 1 -> re-read th
 
 ### Release, pickup, deliver, return, redirect
 
-| Operation | Claim | Bundle | Need |
-|---|---|---|---|
-| Release (before pickup) | CLAIMED -> RELEASED, drop GSI3 | RESERVED -> AVAILABLE, set GSI2 | `reserved-=q, remaining+=q` (cond `reserved >= q`) |
-| Pickup | CLAIMED -> PICKED_UP, set `pickedUpAt` (cond owner) | RESERVED -> IN_TRANSIT | none |
-| Deliver | PICKED_UP -> DELIVERED, drop GSI3 (cond owner) | IN_TRANSIT -> DELIVERED | `reserved-=q, fulfilled+=q` (cond `reserved >= q`; `remaining` unchanged) |
-| Return to point | NEEDS_REVIEW -> RETURNED, drop GSI3 | IN_TRANSIT -> AVAILABLE, set GSI2 | none (already detached) |
-| Redirect | NEEDS_REVIEW -> PICKED_UP, set new `needId`/`shelterId` | none | target: `reserved+=q, remaining-=q` (cond not cancelled, same type, `remaining >= q`) |
+| Operation               | Claim                                                   | Bundle                            | Need                                                                                  |
+| ----------------------- | ------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------- |
+| Release (before pickup) | CLAIMED -> RELEASED, drop GSI3                          | RESERVED -> AVAILABLE, set GSI2   | `reserved-=q, remaining+=q` (cond `reserved >= q`)                                    |
+| Pickup                  | CLAIMED -> PICKED_UP, set `pickedUpAt` (cond owner)     | RESERVED -> IN_TRANSIT            | none                                                                                  |
+| Deliver                 | PICKED_UP -> DELIVERED, drop GSI3 (cond owner)          | IN_TRANSIT -> DELIVERED           | `reserved-=q, fulfilled+=q` (cond `reserved >= q`; `remaining` unchanged)             |
+| Return to point         | NEEDS_REVIEW -> RETURNED, drop GSI3                     | IN_TRANSIT -> AVAILABLE, set GSI2 | none (already detached)                                                               |
+| Redirect                | NEEDS_REVIEW -> PICKED_UP, set new `needId`/`shelterId` | none                              | target: `reserved+=q, remaining-=q` (cond not cancelled, same type, `remaining >= q`) |
 
 Deliver is idempotent: if the condition fails and a re-read shows the claim already DELIVERED by the same volunteer, the call returns 200 `alreadyProcessed` and `fulfilled` is never added twice.
 
@@ -154,22 +154,22 @@ Deliver is idempotent: if the condition fails and a re-read shows the claim alre
 
 ## 6. Scenario policy
 
-| # | Scenario | Behaviour |
-|---|---|---|
-| A | Two volunteers claim the same bundle at once | One transaction succeeds, the other gets `409 BUNDLE_NOT_AVAILABLE` |
-| B | Two bundles compete for the last units of a need | `remaining >= :q` lets only one through, the other gets `409 NEED_CAPACITY_EXCEEDED` |
-| C | Double-click or network retry | Same `idempotencyKey` returns the original claim (200), no duplicate reservation |
-| D | Need increases | `remaining` grows, claims untouched |
-| E | Need decreases but still covers delivered + reserved | Claims untouched |
-| F | Need decreases below delivered + reserved | Planner auto-releases CLAIMED runs, flags PICKED_UP runs; coordinator sees a preview first |
-| G | Need cancelled | Like F with target = fulfilled; history preserved; leaves `ACTIVE_NEEDS` |
-| H | Volunteer mid-route when the need shrinks | Run shows amber with Redirect (ranked compatible needs) or Return; deliver is blocked until resolved |
-| I | Pickup after an auto-release | `409 INVALID_TRANSITION`; the UI explains why |
-| J | Duplicate deliver | Idempotent 200 `alreadyProcessed` |
-| K | Need reduced below delivered | `400 NEED_BELOW_DELIVERED` with the minimum |
-| L | Two coordinators edit one need | `version` condition gives `409 VERSION_CONFLICT` |
-| M | Retire a reserved bundle | Condition fails: `409 INVALID_TRANSITION` |
-| N | Claim expiry | None in the MVP; a coordinator can release any CLAIMED run. Future work: EventBridge Scheduler |
+| #   | Scenario                                             | Behaviour                                                                                            |
+| --- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A   | Two volunteers claim the same bundle at once         | One transaction succeeds, the other gets `409 BUNDLE_NOT_AVAILABLE`                                  |
+| B   | Two bundles compete for the last units of a need     | `remaining >= :q` lets only one through, the other gets `409 NEED_CAPACITY_EXCEEDED`                 |
+| C   | Double-click or network retry                        | Same `idempotencyKey` returns the original claim (200), no duplicate reservation                     |
+| D   | Need increases                                       | `remaining` grows, claims untouched                                                                  |
+| E   | Need decreases but still covers delivered + reserved | Claims untouched                                                                                     |
+| F   | Need decreases below delivered + reserved            | Planner auto-releases CLAIMED runs, flags PICKED_UP runs; coordinator sees a preview first           |
+| G   | Need cancelled                                       | Like F with target = fulfilled; history preserved; leaves `ACTIVE_NEEDS`                             |
+| H   | Volunteer mid-route when the need shrinks            | Run shows amber with Redirect (ranked compatible needs) or Return; deliver is blocked until resolved |
+| I   | Pickup after an auto-release                         | `409 INVALID_TRANSITION`; the UI explains why                                                        |
+| J   | Duplicate deliver                                    | Idempotent 200 `alreadyProcessed`                                                                    |
+| K   | Need reduced below delivered                         | `400 NEED_BELOW_DELIVERED` with the minimum                                                          |
+| L   | Two coordinators edit one need                       | `version` condition gives `409 VERSION_CONFLICT`                                                     |
+| M   | Retire a reserved bundle                             | Condition fails: `409 INVALID_TRANSITION`                                                            |
+| N   | Claim expiry                                         | None in the MVP; a coordinator can release any CLAIMED run. Future work: EventBridge Scheduler       |
 
 ## 7. Privacy and demo data
 

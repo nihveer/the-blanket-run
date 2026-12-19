@@ -2,15 +2,16 @@
 
 Facts only, no secrets and no account ids.
 
-| When (IST) | What | Result |
-|---|---|---|
-| 2026-12-19 15:55 | Sandbox backend deployed (`ampx sandbox`) | OK |
-| 2026-12-19 16:35 | Sandbox redeploy with claim engine (`ampx sandbox --once`) | OK, live race verified |
-| 2026-12-19 | Hosting config added: `amplify.yml`, hosted origin derived from `AWS_APP_ID` and `AWS_BRANCH` | Done |
-| 2026-12-19 | Amplify Hosting build 1 failed at `npm ci` (lock out of sync); build 2 failed in `vite build` reading font files | Fixed (lock regenerated; latin-only font subsets) |
-| 2026-12-19 | Amplify Hosting build 3 | **Deployment successful**; hosted URL, SPA rewrite, production account and sign-in check still to verify |
+| When (IST)       | What                                                                                                             | Result                                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 2026-12-19 15:55 | Sandbox backend deployed (`ampx sandbox`)                                                                        | OK                                                                                                       |
+| 2026-12-19 16:35 | Sandbox redeploy with claim engine (`ampx sandbox --once`)                                                       | OK, live race verified                                                                                   |
+| 2026-12-19       | Hosting config added: `amplify.yml`, hosted origin derived from `AWS_APP_ID` and `AWS_BRANCH`                    | Done                                                                                                     |
+| 2026-12-19       | Amplify Hosting build 1 failed at `npm ci` (lock out of sync); build 2 failed in `vite build` reading font files | Fixed (lock regenerated; latin-only font subsets)                                                        |
+| 2026-12-19       | Amplify Hosting build 3                                                                                          | **Deployment successful**; hosted URL, SPA rewrite, production account and sign-in check still to verify |
 
 ## Hosting setup (owner steps in the Amplify console)
+
 1. Amplify console (region Asia Pacific Mumbai) > Create new app > GitHub > authorise > repo `the-blanket-run`, branch `main`.
 2. Keep the detected `amplify.yml`. Create the suggested service role when asked.
 3. After the first build: Hosting > Rewrites and redirects > add the SPA rule (source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>`, target `/index.html`, type 200 rewrite).
