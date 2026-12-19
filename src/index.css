@@ -236,7 +236,18 @@
   border-color: var(--color-night-border);
 }
 .night-tiles {
-  filter: invert(1) hue-rotate(195deg) brightness(0.82) contrast(0.92) saturate(0.6);
+  /* OpenStreetMap tiles turned into a navy night map with frost-blue roads. */
+  filter: grayscale(1) invert(1) sepia(1) hue-rotate(175deg) saturate(1.7) brightness(0.78)
+    contrast(1.05);
+}
+/* Soft dark vignette so the map sinks into its frosted card. */
+.leaflet-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 260;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 12px rgb(10 20 34 / 0.85);
 }
 .map-pin {
   background: none;

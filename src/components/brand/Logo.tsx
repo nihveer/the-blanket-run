@@ -76,9 +76,16 @@ export function BlanketIllustration({ className = '' }: { className?: string }) 
   )
 }
 
-export function Wordmark() {
+/** `compact` lets the name wrap onto two lines so it fits narrow spaces like the sidebar. */
+export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="font-display text-base leading-tight whitespace-nowrap text-ice md:text-[1.35rem]">
+    <span
+      className={
+        compact
+          ? 'min-w-0 font-display text-[1.1rem] leading-[1.05] text-ice'
+          : 'font-display text-base leading-tight whitespace-nowrap text-ice md:text-[1.35rem]'
+      }
+    >
       The Blanket Run
     </span>
   )

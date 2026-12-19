@@ -61,11 +61,11 @@ function ConnectionStatus() {
   )
 }
 
-function Brand() {
+function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <LogoMark />
-      <Wordmark />
+    <div className="flex min-w-0 items-center gap-2.5">
+      <LogoMark size={compact ? 38 : 40} />
+      <Wordmark compact={compact} />
     </div>
   )
 }
@@ -88,7 +88,7 @@ export function AppShell() {
       </a>
 
       <aside className="relative z-10 hidden border-r border-night-border bg-night-deep/90 p-4 backdrop-blur md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:gap-6">
-        <Brand />
+        <Brand compact />
         <nav aria-label="Main" className="grid gap-1">
           {items.map((item) => (
             <SideLink key={item.to} item={item} />

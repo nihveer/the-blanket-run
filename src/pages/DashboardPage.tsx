@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { House, MapPin, Package, Truck } from 'lucide-react'
+import { House, MapPin, Package } from 'lucide-react'
 import { Link } from 'react-router'
 import { ITEM_LABEL } from '../../shared/domain/types'
 import { BlanketIllustration } from '@/components/brand/Logo'
@@ -112,7 +112,10 @@ export function DashboardPage() {
 
   return (
     <div className="grid gap-8 pt-2">
-      <section aria-labelledby="page-title" className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <section
+        aria-labelledby="page-title"
+        className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end"
+      >
         <div className="flex flex-col gap-6">
           <div>
             <p className="m-0 font-hand text-3xl text-lantern">a warm thing, delivered</p>
@@ -168,27 +171,24 @@ export function DashboardPage() {
           )}
         </div>
 
-        <aside className="glass flex flex-col items-center justify-center gap-4 rounded-xl p-6 text-center">
-          <BlanketIllustration className="h-auto w-48 md:w-56" />
-          <dl className="m-0 grid w-full grid-cols-3 gap-2 text-sm">
+        <aside className="glass flex flex-col items-center gap-3 rounded-xl p-4 text-center">
+          <BlanketIllustration className="h-auto w-24" />
+          <dl className="m-0 grid w-full grid-cols-3 gap-1 text-xs">
             <div>
               <dt className="text-ice-muted">Still needed</dt>
-              <dd className="m-0 font-display text-2xl text-berry-light">
+              <dd className="m-0 font-display text-xl text-berry-light">
                 {data?.kpis.unitsStillNeeded ?? '–'}
               </dd>
             </div>
             <div>
               <dt className="text-ice-muted">Delivered</dt>
-              <dd className="m-0 font-display text-2xl text-pine-light">
+              <dd className="m-0 font-display text-xl text-pine-light">
                 {data?.kpis.unitsDelivered ?? '–'}
               </dd>
             </div>
             <div>
-              <dt className="flex items-center justify-center gap-1 text-ice-muted">
-                <Truck size={14} aria-hidden="true" />
-                On the road
-              </dt>
-              <dd className="m-0 font-display text-2xl text-frost">
+              <dt className="text-ice-muted">On the road</dt>
+              <dd className="m-0 font-display text-xl text-frost">
                 {data?.kpis.runsInProgress ?? '–'}
               </dd>
             </div>
