@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blanket Run — UI reference (Winter Tags × Night Map)</title>
+<!-- Design reference only (not app code). Fonts here come from Google Fonts for convenience; the app self-hosts them via @fontsource. -->
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0E1A2B; --night-deep: #0A1422; --night-raised: #16263B; --night-border: #2E4A68;
+    --frost: #9CC9E6; --frost-soft: #BFDCEF; --ice: #EAF4FB; --ice-muted: #BFD3E3; --frost-bg: #DCEBF5;
+    --lantern: #F2A541; --lantern-ink: #2A1A05;
+    --berry: #E07A5F; --berry-ink: #B5462F; --berry-light: #E9967F;
+    --pine: #6FAF8E; --pine-light: #8CC5A6;
+    --kraft: #EFE4D2; --kraft-border: #9C8166; --kraft-ink: #2A2118; --kraft-muted: #5E4B38;
+    --stamp: #2F5E86;
+  }
+  body { margin: 0; background: #08111D; padding: 24px; font-family: 'Space Grotesk', system-ui, sans-serif; }
+  .app { max-width: 760px; margin: 0 auto; background: var(--night); border-radius: 16px; padding: 20px; }
+  .display { font-family: Bungee, sans-serif; }
+  .hand { font-family: Caveat, cursive; }
+  .header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--lantern); transform: rotate(-6deg); display: grid; place-items: center; color: var(--night); font-weight: 700; }
+  .wordmark { font-size: 22px; color: var(--ice); }
+  .chip { margin-left: auto; font-size: 12px; color: var(--night); background: var(--frost-soft); padding: 4px 10px; border-radius: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--night-raised); border-radius: 10px; padding: 12px; border: 1.5px solid; }
+  .kpi p { margin: 0; }
+  .kpi .label { font-size: 12px; color: var(--ice-muted); }
+  .kpi .value { font-size: 26px; }
+  .map { background: var(--night-deep); border-radius: 12px; padding: 10px; margin-bottom: 16px; border: 1.5px dashed var(--night-border); }
+  .tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .tag { background: var(--kraft); border-radius: 10px 10px 10px 34px; padding: 14px 14px 14px 22px; position: relative; border: 2px dashed var(--kraft-border); }
+  .tag.tilt-l { transform: rotate(-1.2deg); } .tag.tilt-r { transform: rotate(1.4deg); }
+  .tag .hole { width: 14px; height: 14px; border-radius: 50%; background: var(--night); position: absolute; left: 12px; top: 12px; }
+  .tag .note { font-size: 20px; margin: 0 0 2px 22px; }
+  .tag .code { font-size: 18px; color: var(--kraft-ink); margin: 0; }
+  .tag .meta { font-size: 13px; color: var(--kraft-muted); margin: 0 0 12px; }
+  .btn-primary { display: inline-block; background: var(--lantern); color: var(--lantern-ink); border-radius: 10px; padding: 8px 16px; font-size: 14px; font-weight: 500; border: 2px solid var(--night); }
+  .stamp { position: absolute; right: 14px; bottom: 16px; border: 3px solid var(--stamp); color: var(--stamp); padding: 3px 10px; font-size: 13px; transform: rotate(-12deg); border-radius: 6px; }
+  .conflict { background: var(--frost-bg); border-radius: 12px; padding: 10px 14px; border: 2px solid var(--night); }
+  .conflict p { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .tag, .stamp, .logo { transform: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo" aria-hidden="true">↝</div>
+    <span class="display wordmark">The Blanket Run</span>
+    <span class="chip">❄ Tonight · 9°C (demo)</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi" style="border-color: var(--frost)"><p class="label">Units ready</p><p class="display value" style="color: var(--frost)">62</p></div>
+    <div class="kpi" style="border-color: var(--berry)"><p class="label">Still needed</p><p class="display value" style="color: var(--berry-light)">41</p></div>
+    <div class="kpi" style="border-color: var(--pine)"><p class="label">Delivered</p><p class="display value" style="color: var(--pine-light)">15</p></div>
+  </div>
+
+  <div class="map">
+    <svg viewBox="0 0 600 170" style="width:100%;height:auto;display:block" role="img" aria-label="Route from Sunrise College to Aasra Shelter, with a dashed redirect to Station Road">
+      <g fill="#DCEBF5" opacity="0.5"><circle cx="80" cy="30" r="2"/><circle cx="220" cy="150" r="1.5"/><circle cx="380" cy="18" r="2"/><circle cx="520" cy="140" r="1.5"/><circle cx="300" cy="95" r="1.5"/><circle cx="460" cy="30" r="2"/><circle cx="150" cy="60" r="1.5"/></g>
+      <path d="M70 120 C 170 20, 280 160, 380 60" stroke="#F2A541" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M380 60 C 440 20, 500 60, 530 120" stroke="#9CC9E6" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+      <circle cx="70" cy="120" r="11" fill="#F2A541"/><circle cx="380" cy="60" r="11" fill="#E07A5F"/><circle cx="530" cy="120" r="11" fill="#9CC9E6"/>
+      <rect x="215" y="62" width="34" height="22" rx="4" fill="#E3D3BC" transform="rotate(-10 232 73)"/>
+      <text x="70" y="152" text-anchor="middle" font-size="13" fill="#EAF4FB">Sunrise College</text>
+      <text x="380" y="36" text-anchor="middle" font-size="13" fill="#EAF4FB">Aasra Shelter</text>
+      <text x="530" y="152" text-anchor="middle" font-size="13" fill="#9CC9E6">Redirect: Station Rd</text>
+    </svg>
+  </div>
+
+  <div class="tags">
+    <div class="tag tilt-l">
+      <div class="hole"></div>
+      <p class="hand note" style="color: var(--berry-ink)">urgent, needed tonight</p>
+      <p class="display code">B-301</p>
+      <p class="meta">5 blankets · Sunrise → Aasra · 4.1 km</p>
+      <span class="btn-primary">Claim this run</span>
+    </div>
+    <div class="tag tilt-r">
+      <div class="hole"></div>
+      <p class="hand note" style="color: var(--kraft-muted)">on its way</p>
+      <p class="display code">B-104</p>
+      <p class="meta">5 blankets · Kohra → Ujala</p>
+      <span class="display stamp">Claimed · Asha</span>
+    </div>
+  </div>
+
+  <div class="conflict" role="alert">
+    <p class="display" style="font-size:13px;color:var(--night)">Too slow, Ravi</p>
+    <p style="font-size:13px;color:#24384F">Asha just claimed B-301. The list is refreshed, so pick another run.</p>
+  </div>
+</div>
+</body>
+</html>
