@@ -13,3 +13,5 @@ Facts only, no secrets and no account ids.
 2. Keep the detected `amplify.yml`. Create the suggested service role when asked.
 3. After the first build: Hosting > Rewrites and redirects > add the SPA rule (source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>`, target `/index.html`, type 200 rewrite).
 4. Production has its own user pool and table: create an account on the hosted site and add it to the `COORDINATORS` group, then use "Reset demo data".
+
+| 2026-12-19 | First Amplify build failed at `npm ci` (EUSAGE): package-lock.json was out of sync (zod 4 and @aws-cdk/toolkit-lib missing from the lock). Regenerated the lock; clean `npm ci` verified in an empty directory | Fixed |
