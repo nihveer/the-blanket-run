@@ -29,6 +29,11 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 ### lead · Phase 1 · scaffold and visual foundation
 Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
 
+### domain-engineer + qa-engineer · Phase 6 · run lifecycle and need changes
+Done: `lifecycle.ts` (pickup, deliver with double-tap = "already processed", redirect options ranked by priority then distance, redirect, return), `needs.ts` (create; edit/cancel through the pure planner with `dryRun` preview; one transaction auto-releases CLAIMED runs, flags PICKED_UP runs NEEDS_REVIEW, writes system events; stale preview -> VERSION_CONFLICT), `bundles.ts` (create with a `LABEL#` reservation so labels stay unique under concurrency; retire only AVAILABLE). Routes wired in `claimRoutes.ts`.
+Checks: typecheck, lint, 163 tests (13 files) green, including scenarios E, G-K and a 300-step random stress run that checks every invariant after each step.
+Open: Phase 7 (screens on the live API).
+
 ### domain-engineer + qa-engineer · Phase 5 · atomic claim engine
 Done: `tx.ts` (structured conditions/updates compiled to DynamoDB expressions, interpreted by `MemoryStore` in tests), `Store.transact`, `claims.ts` (`createClaim`: idempotency check, strong reads, 5-item TransactWrite, failure mapping by index, retry on TransactionConflict; `releaseClaim`), `POST /claims`, `POST /claims/:id/release`. Every response carries a `trace` for the Under-the-hood panel.
 Bug found by tests and fixed: a double-click's second request failed at the bundle condition (index 0) before the idempotency condition (index 3), so it was reported as BUNDLE_NOT_AVAILABLE instead of replaying; the failure interpreter now checks the idempotency record first.

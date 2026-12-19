@@ -37,7 +37,7 @@ const MAX_ATTEMPTS = 3
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-function mkEvent(
+export function mkEvent(
   type: ActivityType,
   actor: Pick<Actor, 'name' | 'isCoordinator'>,
   summary: string,
@@ -56,7 +56,7 @@ function mkEvent(
 }
 
 /** Renders the planned transaction, marking which operation DynamoDB rejected. */
-function transactionTrace(ops: TxOp[], failedIndex?: number): TraceStep[] {
+export function transactionTrace(ops: TxOp[], failedIndex?: number): TraceStep[] {
   return ops.map((op, i) => {
     const target = op.kind === 'put' ? String(op.item.PK) : op.pk
     const cond = op.when.length ? op.when.map(describeCond).join(' AND ') : 'no condition'
