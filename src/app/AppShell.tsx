@@ -4,6 +4,7 @@ import { LogOut, MoreHorizontal, Snowflake } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { LogoMark, Wordmark } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/Button'
+import { Snowfall, SnowyLandscape } from '@/components/winter/Snowfall'
 import { useHealth } from '@/lib/api/system'
 import { useActor } from '@/lib/auth/useActor'
 import { NAV_ITEMS } from './nav'
@@ -77,7 +78,8 @@ export function AppShell() {
   const more = items.filter((i) => !i.primary)
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+    <div className="relative min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+      <Snowfall />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-lantern focus:px-3 focus:py-2 focus:text-lantern-ink"
@@ -85,7 +87,7 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <aside className="hidden border-r border-night-border bg-night-deep p-4 md:flex md:flex-col md:gap-6">
+      <aside className="relative z-10 hidden border-r border-night-border bg-night-deep/90 p-4 backdrop-blur md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:gap-6">
         <Brand />
         <nav aria-label="Main" className="grid gap-1">
           {items.map((item) => (
@@ -105,7 +107,7 @@ export function AppShell() {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-col pb-16 md:pb-0">
+      <div className="relative z-10 flex min-w-0 flex-col pb-16 md:pb-0">
         <div role="note" className="bg-frost-soft px-4 py-1.5 text-center text-xs text-night">
           Demo data: all organisations and people are fictional.
         </div>
@@ -120,9 +122,16 @@ export function AppShell() {
           </span>
         </header>
 
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 pb-8 md:px-6">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 md:px-6">
           <Outlet />
         </main>
+
+        <footer className="mt-4">
+          <SnowyLandscape />
+          <p className="m-0 bg-[#eaf4fb]/50 px-4 py-2 text-center text-xs text-night">
+            The Blanket Run · built for WinterHacks · demo data is fictional
+          </p>
+        </footer>
       </div>
 
       <nav

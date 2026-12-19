@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Blanket Run">
-  <rect width="64" height="64" rx="14" fill="#0E1A2B"/>
-  <g transform="rotate(-6 32 32)">
-    <rect x="8" y="8" width="48" height="48" rx="12" fill="#F2A541"/>
-    <path d="M16 40 C 24 20, 36 48, 48 24" stroke="#2A1A05" stroke-width="4" stroke-linecap="round" fill="none"/>
-    <circle cx="16" cy="40" r="4" fill="#2A1A05"/>
-    <circle cx="48" cy="24" r="4" fill="#2A1A05"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e1a2b"/><rect x="8" y="14" width="48" height="34" rx="6" fill="#f2a541"/><path d="M8 20a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z" fill="#ffd08a"/><path d="M8 28h48" stroke="#b86e14" stroke-width="2"/><path d="M15 34l7 7 7-7 7 7 7-7 7 7" stroke="#b86e14" stroke-width="2" stroke-dasharray="3 2.5" fill="none"/><path d="M14 48v6M20 48v6M26 48v6M32 48v6M38 48v6M44 48v6M50 48v6" stroke="#f2a541" stroke-width="2.4" stroke-linecap="round"/></svg>

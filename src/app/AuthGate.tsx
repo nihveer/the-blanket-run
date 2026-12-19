@@ -3,16 +3,18 @@ import '@aws-amplify/ui-react/styles.css'
 import type { ReactNode } from 'react'
 import { LogoMark, Wordmark } from '@/components/brand/Logo'
 import { Callout } from '@/components/ui/Callout'
+import { Snowfall, SnowyLandscape } from '@/components/winter/Snowfall'
 import { isAmplifyConfigured } from '@/lib/amplify'
 
 function Welcome() {
   return (
     <div className="max-w-md text-ice">
       <div className="mb-6 flex items-center gap-2.5">
-        <LogoMark size={44} />
+        <LogoMark size={52} />
         <Wordmark />
       </div>
-      <h1 className="m-0 mb-3 text-3xl">Every blanket promised once.</h1>
+      <p className="m-0 font-hand text-3xl text-lantern">a warm thing, delivered</p>
+      <h1 className="glow-heading m-0 mb-3 text-3xl md:text-4xl">Every blanket promised once.</h1>
       <p className="mb-4 text-ice-muted">
         Winter donation drives run on chat threads and spreadsheets, so two volunteers chase the
         same bundle and shelters change their needs mid-route. The Blanket Run keeps stock honest: a
@@ -45,9 +47,13 @@ function SetupNotice() {
 /** Sign-in screen layout: mission panel on the left, Cognito form on the right. */
 function SignInLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="grid min-h-dvh items-center gap-10 px-6 py-10 md:grid-cols-2 md:px-16">
-      <Welcome />
-      <div>{children}</div>
+    <div className="relative flex min-h-dvh flex-col">
+      <Snowfall />
+      <div className="relative z-10 grid flex-1 items-center gap-10 px-6 py-10 md:grid-cols-2 md:px-16">
+        <Welcome />
+        <div>{children}</div>
+      </div>
+      <SnowyLandscape className="relative z-10" />
     </div>
   )
 }

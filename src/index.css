@@ -98,3 +98,147 @@
 .stamp {
   animation: stamp-in 150ms ease-out both;
 }
+
+/* ---- Winter direction A: "Snowfall Night" ------------------------------------------------ */
+
+/* Falling snow (decorative). Reduced motion: the global rule above freezes it in place. */
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(2vw, 112vh, 0) rotate(200deg);
+  }
+}
+.snowflake {
+  animation: snow-fall linear infinite;
+  will-change: transform;
+}
+
+/* Hero heading: a soft lantern glow. */
+.glow-heading {
+  text-shadow:
+    0 0 18px rgb(242 165 65 / 0.35),
+    0 0 42px rgb(242 165 65 / 0.18);
+}
+
+/* Frosted glass surface with a hairline border. */
+.glass {
+  background: rgb(22 38 59 / 0.62);
+  border: 1px solid rgb(234 244 251 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(234 244 251 / 0.06),
+    0 10px 30px rgb(5 10 20 / 0.35);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+/* Amber gradient action with a slight lift on hover. */
+.btn-amber {
+  background: linear-gradient(180deg, #ffc56e 0%, #f2a541 55%, #e08e22 100%);
+  color: var(--color-lantern-ink);
+  border: 1px solid #c97a16;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 3px 0 #a9640f,
+    0 6px 14px rgb(242 165 65 / 0.22);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+.btn-amber:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 5px 0 #a9640f,
+    0 12px 22px rgb(242 165 65 / 0.3);
+}
+.btn-amber:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 1px 0 #a9640f;
+}
+
+/* Urgency: a ring that pulses out of the call-to-action only. */
+@keyframes urgent-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgb(224 122 95 / 0.55),
+      0 3px 0 #a9640f;
+  }
+  70% {
+    box-shadow:
+      0 0 0 14px rgb(224 122 95 / 0),
+      0 3px 0 #a9640f;
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgb(224 122 95 / 0),
+      0 3px 0 #a9640f;
+  }
+}
+.pulse-urgent {
+  animation: urgent-pulse 1.8s ease-out infinite;
+}
+
+/* The blanket illustration floats; its shadow breathes with it. */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+  overflow: visible;
+}
+
+/* Progress fill grows in when the card scrolls into view (see ProgressBar). */
+.progress-fill {
+  transition: width 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Map markers and popups in the night palette. */
+.leaflet-container {
+  background: var(--color-night-deep);
+  font-family: var(--font-sans);
+}
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--color-night-raised);
+  color: var(--color-ice);
+  border: 1px solid var(--color-night-border);
+}
+.leaflet-container .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-ice-muted);
+}
+.leaflet-control-attribution {
+  background: rgb(10 20 34 / 0.75) !important;
+  color: var(--color-ice-muted) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-frost) !important;
+}
+.leaflet-container .leaflet-bar a {
+  background: var(--color-night-raised);
+  color: var(--color-ice);
+  border-color: var(--color-night-border);
+}
+.night-tiles {
+  filter: invert(1) hue-rotate(195deg) brightness(0.82) contrast(0.92) saturate(0.6);
+}
+.map-pin {
+  background: none;
+  border: none;
+}

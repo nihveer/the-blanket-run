@@ -5,6 +5,7 @@ import { AppShell } from '@/app/AppShell'
 import { AuthGate } from '@/app/AuthGate'
 import { ErrorBoundary } from '@/app/ErrorBoundary'
 import { NotFoundPage, PlaceholderPage } from '@/app/Placeholder'
+import { DashboardPage } from '@/pages/DashboardPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,11 +18,6 @@ const queryClient = new QueryClient({
 })
 
 const PAGES: { path: string; title: string; blurb: string }[] = [
-  {
-    path: '/',
-    title: "Tonight's winter run",
-    blurb: 'Stock, shelter needs and active runs will appear here.',
-  },
   {
     path: '/runs/find',
     title: 'Find a run',
@@ -77,6 +73,7 @@ export default function App() {
           <BrowserRouter>
             <Routes>
               <Route element={<AppShell />}>
+                <Route path="/" element={<DashboardPage />} />
                 {PAGES.map((p) => (
                   <Route
                     key={p.path}
