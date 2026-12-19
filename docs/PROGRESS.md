@@ -3,7 +3,8 @@
 Hand-off memory between sessions and roles. Newest entries at the bottom of each section.
 
 ## Current state
-- **Current phase:** 2 in progress (backend deployed to sandbox; demo accounts and `/health` smoke test pending). Phases 0 and 1 complete.
+- **Current phase:** 2 complete (verified 2026-12-19 ~16:15 IST: Cognito sign-in, `/me` returns coordinator role, `/health` reports `tableReachable: true` from the live sandbox). Phases 0, 1, 2 complete.
+- **Demo accounts:** coordinator "Azure" (in COORDINATORS group) exists in the sandbox user pool. Volunteer accounts (Asha, Ravi) still to be created in Phase 7. The production user pool (Phase 2H) is separate and needs its own accounts.
 - **Repo:** https://github.com/nihveer/the-blanket-run (public)
 - **Next phase:** 2H (Amplify Hosting), then 3 (shared domain, planner, docs)
 - **Sandbox deployed:** yes, 2026-12-19 15:55 IST, stack `amplify-theblanketrun-dell-sandbox-8add58627a` in ap-south-1 (CDK bootstrapped by the owner via CloudShell). Keep `npx ampx sandbox --profile blanketrun` running in a terminal while developing.
@@ -26,7 +27,8 @@ Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Ma
 
 ### cloud-architect + frontend-engineer · Phase 2 · backend foundation
 Done: Cognito auth (COORDINATORS group), single DynamoDB table with GSI1-3, REST API with Cognito authorizer, Lambda router with /health and /me, branded sign-in, authenticated API client. Sandbox deployed; unauthenticated GET /health returns 401 as expected.
-Open: sign up three demo users, add the coordinator to the group, verify /health and /me from the browser.
+Verified in the browser: signed in as coordinator, sidebar shows name, role and "AWS connected · ap-south-1".
+Open: Phase 2H (connect GitHub in Amplify console for hosting), then Phase 3.
 
 ### lead · Phase 0 · repository baseline
 Done: git init on `main`, `.gitignore`, `.editorconfig`, `.gitattributes`.
