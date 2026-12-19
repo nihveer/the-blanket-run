@@ -32,7 +32,7 @@ export function ok(
 
 export function fail(
   err: DomainError,
-  meta: Pick<Meta, 'requestId'>,
+  meta: Pick<Meta, 'requestId'> & Partial<Meta>,
   headers: Record<string, string>,
 ): APIGatewayProxyResult {
   return {

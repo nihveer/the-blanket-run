@@ -66,7 +66,7 @@ export function transactionTrace(ops: TxOp[], failedIndex?: number): TraceStep[]
     return {
       kind: 'write' as const,
       title: `${verb} ${op.label}`,
-      detail: `${target} Â· if ${cond}`,
+      detail: `${target} · if ${cond}`,
       status,
     }
   })
@@ -78,6 +78,8 @@ export async function createClaim(
   opts: { isSimulation?: boolean } = {},
 ): Promise<ClaimResult> {
   const store = getStore()
+  // Race Lab: don't write one feed entry per losing racer; the run is logged once instead.
+  const quiet = opts.isSimulation === true
   const requestHash = createHash('sha256').update(`${input.bundleId}|${input.needId}`).digest('hex')
   const idemKey = pk.idempotency(actor.volunteerId, input.idempotencyKey)
 
@@ -115,11 +117,11 @@ export async function createClaim(
         'That bundle holds a different item than the shelter asked for.',
       )
     }
-    if (bundle.status !== 'AVAILABLE')
-      throw await rejected('BUNDLE_NOT_AVAILABLE', actor, bundle, trace)
-    if (need.isCancelled) throw await rejected('NEED_NOT_ACTIVE', actor, bundle, trace)
+    // A bundle that is not AVAILABLE is deliberately NOT rejected here: the transaction below is
+    // the real guard, so a stale screen gets DynamoDB's own ConditionalCheckFailed at item 0.
+    if (need.isCancelled) throw await rejected('NEED_NOT_ACTIVE', actor, bundle, trace, quiet)
     if (bundle.quantity > need.remaining) {
-      throw await rejected('NEED_CAPACITY_EXCEEDED', actor, bundle, trace)
+      throw await rejected('NEED_CAPACITY_EXCEEDED', actor, bundle, trace, quiet)
     }
 
     // 3. One all-or-nothing transaction.
@@ -150,7 +152,7 @@ export async function createClaim(
     const event = mkEvent(
       'CLAIM_CREATED',
       actor,
-      `${actor.name} claimed ${bundle.label} (${bundle.quantity} ${ITEM_LABEL[bundle.itemType]}) for ${shelter?.name ?? 'a shelter'}.`,
+      `${quiet ? '🧪 Simulation · ' : ''}${actor.name} claimed ${bundle.label} (${bundle.quantity} ${ITEM_LABEL[bundle.itemType]}) for ${shelter?.name ?? 'a shelter'}.`,
       { claimId: claim.claimId, bundleId: bundle.bundleId, needId: need.needId },
       now,
     )
@@ -213,6 +215,7 @@ export async function createClaim(
         need,
         requestHash,
         idemKey,
+        quiet,
       })
       if (failure === 'retry' && attempt < MAX_ATTEMPTS) {
         await sleep(15 * attempt + Math.floor(Math.random() * 25))
@@ -272,11 +275,12 @@ async function rejected(
   actor: Actor,
   bundle: Bundle,
   trace: TraceStep[],
+  quiet = false,
 ): Promise<DomainError> {
   const err = new DomainError(code, undefined, {
     trace: [...trace, { kind: 'outcome', title: `Rejected: ${code}`, status: 'failed' }],
   })
-  await recordRejection(actor, bundle, err)
+  if (!quiet) await recordRejection(actor, bundle, err)
   return err
 }
 
@@ -309,6 +313,7 @@ async function interpretClaimFailure(
     need: ShelterNeed
     requestHash: string
     idemKey: string
+    quiet: boolean
   },
 ): Promise<DomainError | 'retry'> {
   if (err.kind !== 'condition') return 'retry' // another transaction held the item
@@ -325,7 +330,8 @@ async function interpretClaimFailure(
       status: 'failed',
     })
     const e = new DomainError(code, undefined, { trace: failedTrace })
-    if (code !== 'IDEMPOTENCY_KEY_REUSED') await recordRejection(ctx.actor, ctx.bundle, e)
+    if (code !== 'IDEMPOTENCY_KEY_REUSED' && !ctx.quiet)
+      await recordRejection(ctx.actor, ctx.bundle, e)
     return e
   }
   switch (err.failedIndex) {
@@ -351,7 +357,11 @@ async function interpretClaimFailure(
 }
 
 /** Release a claim before pickup. Owner or coordinator. */
-export async function releaseClaim(actor: Actor, claimId: string): Promise<ClaimResult> {
+export async function releaseClaim(
+  actor: Actor,
+  claimId: string,
+  opts: { isSimulation?: boolean } = {},
+): Promise<ClaimResult> {
   const store = getStore()
   const claim = await repo.getClaim(claimId)
   if (!claim) throw new DomainError('NOT_FOUND', 'That run does not exist.')
@@ -383,7 +393,7 @@ export async function releaseClaim(actor: Actor, claimId: string): Promise<Claim
   const event = mkEvent(
     'CLAIM_RELEASED',
     actor,
-    `${actor.name} released ${bundle.label}; it is available again.`,
+    `${opts.isSimulation ? '🧪 Simulation · ' : ''}${actor.name} released ${bundle.label}; it is available again.`,
     { claimId: claim.claimId, bundleId: bundle.bundleId, needId: need.needId },
     now,
   )

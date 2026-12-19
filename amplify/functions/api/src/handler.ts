@@ -37,7 +37,8 @@ export const handler: APIGatewayProxyHandler = async (event, context) => {
     const durationMs = Date.now() - started
     if (err instanceof DomainError) {
       logRequest({ requestId, route, status: err.status, durationMs, actorId, code: err.code })
-      return fail(err, { requestId }, headers)
+      const trace = Array.isArray(err.details?.trace) ? err.details.trace : undefined
+      return fail(err, { requestId, durationMs, trace }, headers)
     }
     // Unexpected: full detail goes to CloudWatch only; the browser gets a generic message.
     logError(requestId, err)

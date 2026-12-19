@@ -5,12 +5,15 @@ import {
   claimCreateSchema,
   needCreateSchema,
   needPatchSchema,
+  raceLabSchema,
   redirectSchema,
 } from '../../../../shared/schemas'
 import { createBundle, retireBundle } from './bundles'
 import { createClaim, releaseClaim } from './claims'
 import { deliverClaim, pickupClaim, redirectClaim, redirectOptions, returnClaim } from './lifecycle'
 import { createNeed, patchNeed } from './needs'
+import { runRaceLab } from './raceLab'
+import { requireCoordinator } from './auth'
 import type { Router } from './router'
 import { validate } from './validate'
 
@@ -39,6 +42,11 @@ export function addClaimRoutes(router: Router): void {
   router.add('POST', '/claims/:id/return', async ({ actor, params }) =>
     returnClaim(actor, validate(uuid, params.id)),
   )
+
+  router.add('POST', '/admin/race-lab', async ({ actor, body }) => {
+    requireCoordinator(actor)
+    return runRaceLab(actor, validate(raceLabSchema, body))
+  })
 
   router.add('POST', '/needs', async ({ actor, body }) =>
     createNeed(actor, validate(needCreateSchema, body)),
