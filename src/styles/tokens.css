@@ -1,0 +1,54 @@
+/* Design tokens: "Winter Tags x Night Map". Reference: docs/design/ui-reference.html */
+@theme {
+  /* Night surfaces */
+  --color-night: #0e1a2b;
+  --color-night-deep: #0a1422;
+  --color-night-raised: #16263b;
+  --color-night-border: #2e4a68;
+
+  /* Frost / ice */
+  --color-frost: #9cc9e6;
+  --color-frost-soft: #bfdcef;
+  --color-ice: #eaf4fb;
+  --color-ice-muted: #bfd3e3;
+  --color-frost-bg: #dceaf5;
+
+  /* Lantern: the one warm action colour */
+  --color-lantern: #f2a541;
+  --color-lantern-ink: #2a1a05;
+
+  /* Berry: urgent / still needed */
+  --color-berry: #e07a5f;
+  --color-berry-light: #e9967f;
+  --color-berry-ink: #b5462f;
+  --color-danger-text: #f08a7a;
+
+  /* Pine: delivered / success */
+  --color-pine: #6faf8e;
+  --color-pine-light: #8cc5a6;
+  --color-pine-ink: #3f7a5c;
+
+  /* Kraft tags */
+  --color-kraft: #efe4d2;
+  --color-kraft-border: #9c8166;
+  --color-kraft-ink: #2a2118;
+  --color-kraft-muted: #5e4b38;
+
+  /* Stamp inks */
+  --color-stamp: #2f5e86;
+  --color-transit-ink: #8a5a12;
+
+  /* Type */
+  --font-display: 'Bungee', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+:root {
+  --focus-ring: 3px solid var(--color-lantern);
+}
