@@ -6,7 +6,8 @@ Hand-off memory between sessions and roles. Newest entries at the bottom of each
 - **Current phase:** 2 complete (verified 2026-12-19 ~16:15 IST: Cognito sign-in, `/me` returns coordinator role, `/health` reports `tableReachable: true` from the live sandbox). Phases 0, 1, 2 complete.
 - **Demo accounts:** coordinator "Azure" (in COORDINATORS group) exists in the sandbox user pool. Volunteer accounts (Asha, Ravi) still to be created in Phase 7. The production user pool (Phase 2H) is separate and needs its own accounts.
 - **Repo:** https://github.com/nihveer/the-blanket-run (public)
-- **Next phase:** 2H (Amplify Hosting), then 3 (shared domain, planner, docs)
+- **Phase 3 (shared domain, planner, docs): complete.** 95 unit tests pass. Docs: `docs/data-model.md`, `docs/api-contract.md`.
+- **Next phase:** 4 (repositories, read endpoints, seed and guarded reset). Phase 2H (Amplify Hosting) still pending the owner's GitHub connection in the Amplify console.
 - **Sandbox deployed:** yes, 2026-12-19 15:55 IST, stack `amplify-theblanketrun-dell-sandbox-8add58627a` in ap-south-1 (CDK bootstrapped by the owner via CloudShell). Keep `npx ampx sandbox --profile blanketrun` running in a terminal while developing.
 - **Production (Amplify Hosting) deployed:** no
 - **Open issues:** AWS budgets ($0.01 zero-spend + $1 monthly) still to be created by the owner in Billing → Budgets.
@@ -24,6 +25,11 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 
 ### lead · Phase 1 · scaffold and visual foundation
 Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
+
+### domain-engineer + qa-engineer + submission-writer · Phase 3 · shared domain
+Done: `shared/` types, strict zod schemas, error codes, claim and bundle state machines, `planNeedChange` (CLAIMED-first auto-release, PICKED_UP flagged, indivisible over-detach), `checkInvariants`, deterministic fictional seed (52 units available, contested bundle B-301). Backend `DomainError` now re-exports the shared `RuleError`.
+Checks: typecheck, lint, 95 tests (state machine pairs, planner cases D/E/F/G/K plus a 1000-run property test, invariants, schemas) all green.
+Open: Phase 4 repositories and read endpoints.
 
 ### cloud-architect + frontend-engineer · Phase 2 · backend foundation
 Done: Cognito auth (COORDINATORS group), single DynamoDB table with GSI1-3, REST API with Cognito authorizer, Lambda router with /health and /me, branded sign-in, authenticated API client. Sandbox deployed; unauthenticated GET /health returns 401 as expected.
