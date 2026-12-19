@@ -5,7 +5,12 @@ import { AppShell } from '@/app/AppShell'
 import { AuthGate } from '@/app/AuthGate'
 import { ErrorBoundary } from '@/app/ErrorBoundary'
 import { NotFoundPage, PlaceholderPage } from '@/app/Placeholder'
+import { ActivityPage, BoardPage, ResetDemoPage } from '@/pages/CoordinatorPages'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { FindRunPage } from '@/pages/FindRunPage'
+import { InventoryPage } from '@/pages/InventoryPage'
+import { MyRunsPage, RunDetailPage } from '@/pages/MyRunsPage'
+import { NeedsPage } from '@/pages/NeedsPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,49 +24,9 @@ const queryClient = new QueryClient({
 
 const PAGES: { path: string; title: string; blurb: string }[] = [
   {
-    path: '/runs/find',
-    title: 'Find a run',
-    blurb: 'Claimable bundles matched to shelter needs will appear here.',
-  },
-  {
-    path: '/runs/mine',
-    title: 'My runs',
-    blurb: 'Your claimed, picked-up and delivered runs will appear here.',
-  },
-  {
-    path: '/runs/:claimId',
-    title: 'Run details',
-    blurb: 'The timeline and route for one run will appear here.',
-  },
-  {
-    path: '/needs',
-    title: 'Shelter needs',
-    blurb: 'What each shelter has asked for will appear here.',
-  },
-  {
-    path: '/inventory',
-    title: 'Inventory',
-    blurb: 'Collection points and their bundles will appear here.',
-  },
-  {
-    path: '/activity',
-    title: 'Activity',
-    blurb: 'A live feed of claims, pickups and deliveries will appear here.',
-  },
-  {
-    path: '/coordinator/board',
-    title: 'Run board',
-    blurb: 'Active runs and the review queue will appear here.',
-  },
-  {
     path: '/coordinator/race-lab',
     title: 'Race Lab',
     blurb: 'Simulated simultaneous claims will appear here.',
-  },
-  {
-    path: '/coordinator/demo',
-    title: 'Reset demo data',
-    blurb: 'Restoring the fictional demo dataset will happen here.',
   },
 ]
 
@@ -74,6 +39,14 @@ export default function App() {
             <Routes>
               <Route element={<AppShell />}>
                 <Route path="/" element={<DashboardPage />} />
+                <Route path="/runs/find" element={<FindRunPage />} />
+                <Route path="/runs/mine" element={<MyRunsPage />} />
+                <Route path="/runs/:claimId" element={<RunDetailPage />} />
+                <Route path="/needs" element={<NeedsPage />} />
+                <Route path="/inventory" element={<InventoryPage />} />
+                <Route path="/activity" element={<ActivityPage />} />
+                <Route path="/coordinator/board" element={<BoardPage />} />
+                <Route path="/coordinator/demo" element={<ResetDemoPage />} />
                 {PAGES.map((p) => (
                   <Route
                     key={p.path}
