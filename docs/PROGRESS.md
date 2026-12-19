@@ -8,7 +8,9 @@ Hand-off memory between sessions and roles. Newest entries at the bottom of each
 - **Repo:** https://github.com/nihveer/the-blanket-run (public)
 - **Phase 3 (shared domain, planner, docs): complete.** 95 unit tests pass. Docs: `docs/data-model.md`, `docs/api-contract.md`.
 - **Phase 4 (read API, seed, guarded reset): complete and verified live** (sandbox, 2026-12-19). Demo data is seeded (33 items).
-- **Next phase:** 5 (atomic claim engine; Opus recommended). Phase 2H (Amplify Hosting) still pending the owner's GitHub connection in the Amplify console.
+- **Phase 5 (atomic claim engine): complete and verified live.** 141 tests green. 8 simultaneous claims on one bundle against real DynamoDB gave exactly one 201 and seven 409 BUNDLE_NOT_AVAILABLE; need ended at reserved 5 / remaining 10. Idempotent replay and release verified; demo data reset afterwards.
+- **Scope:** the cut order is suspended and all optional scope is restored (see `plan.md`, `decisions.md`).
+- **Next phase:** 6 (pickup, deliver, need edit/cancel with reconciliation, redirect/return, bundle and need creation, retire). Phase 2H (Amplify Hosting) still pending the owner's GitHub connection in the Amplify console.
 - **Sandbox deployed:** yes, 2026-12-19 15:55 IST, stack `amplify-theblanketrun-dell-sandbox-8add58627a` in ap-south-1 (CDK bootstrapped by the owner via CloudShell). Keep `npx ampx sandbox --profile blanketrun` running in a terminal while developing.
 - **Production (Amplify Hosting) deployed:** no
 - **Open issues:** AWS budgets ($0.01 zero-spend + $1 monthly) still to be created by the owner in Billing → Budgets.
@@ -26,6 +28,12 @@ Resource types in the sandbox stacks: ApiGateway (RestApi, Stage, Authorizer, Me
 
 ### lead · Phase 1 · scaffold and visual foundation
 Done: Vite 7 + React 19 + TS strict, Tailwind v4 tokens (Winter Tags × Night Map), base UI components, responsive shell and routes. Checks: typecheck, lint, tests and build green. Commits pushed.
+
+### domain-engineer + qa-engineer · Phase 5 · atomic claim engine
+Done: `tx.ts` (structured conditions/updates compiled to DynamoDB expressions, interpreted by `MemoryStore` in tests), `Store.transact`, `claims.ts` (`createClaim`: idempotency check, strong reads, 5-item TransactWrite, failure mapping by index, retry on TransactionConflict; `releaseClaim`), `POST /claims`, `POST /claims/:id/release`. Every response carries a `trace` for the Under-the-hood panel.
+Bug found by tests and fixed: a double-click's second request failed at the bundle condition (index 0) before the idempotency condition (index 3), so it was reported as BUNDLE_NOT_AVAILABLE instead of replaying; the failure interpreter now checks the idempotency record first.
+Design notes: bundle and claim use conditional Put (replace) so sparse GSI attributes stay correct; need uses atomic ADD so concurrent claims never overwrite each other.
+Open: Phase 6.
 
 ### domain-engineer + cloud-architect · Phase 4 · read API
 Done: `keys.ts` (only place key strings are built, sparse GSI attrs), `store.ts` (Store interface, DynamoDB impl, opaque cursors; `MemoryStore` for tests), `repo.ts` (Query-only reads, `resetAndSeed`), `readRoutes.ts` (dashboard, points, bundles, shelters, needs, opportunities, claims mine/active/:id, activity, guarded reset). `DEMO_MODE=true` set in `backend.ts`.
