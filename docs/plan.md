@@ -23,8 +23,10 @@ Phase 0 started: **Sat 2026-12-19 ~15:15 IST** (about 4 h later than the origina
 | 21:30–22:30 | P10c Final repo review, signed-out link check, submit | 1 h |
 | 22:30–23:59 | Buffer | 1.5 h |
 
-## Cut order when behind
-1. Activity page (keep dashboard feed) 2. AWS trace panel 3. Race Lab UI 4. Need creation form 5. Bundle retire 6. Distance labels 7. Amplify Hosting (fall back to sandbox + local frontend).
+## Cut order when behind (SUSPENDED 2026-12-19: the owner reports extended time)
+Nothing has been cut. Every item below is back in scope and is built in full, in its normal phase:
+1. Activity page (Phase 7) 2. AWS "Under the hood" trace panel (Phase 8) 3. Race Lab UI (Phase 8) 4. Need creation form (Phase 6 API, Phase 7 UI) 5. Bundle create and retire (Phase 6 and 7) 6. Distance labels (already in `/opportunities`) 7. Amplify Hosting (Phase 2H, full deployment).
+If time tightens again, re-enable the order above and record it in `decisions.md`.
 
 ## Never cut
 Transactional claim, conflict UX, need-change policy, pickup and deliver, AWS visible in the video, README, write-up, incremental commits.
