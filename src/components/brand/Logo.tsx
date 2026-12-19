@@ -23,5 +23,9 @@ export function LogoMark({ size = 36 }: { size?: number }) {
 }
 
 export function Wordmark() {
-  return <span className="font-display text-[1.35rem] text-ice">The Blanket Run</span>
+  return (
+    <span className="font-display text-base leading-tight whitespace-nowrap text-ice md:text-[1.35rem]">
+      The Blanket Run
+    </span>
+  )
 }

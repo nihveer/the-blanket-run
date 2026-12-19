@@ -1,9 +1,30 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import App from './App'
 
-describe('App', () => {
-  it('renders the app name', () => {
+describe('App shell', () => {
+  it('renders the brand, demo banner and dashboard heading', () => {
+    window.history.pushState({}, '', '/')
     render(<App />)
-    expect(screen.getByRole('heading', { name: /the blanket run/i })).toBeInTheDocument()
+    expect(screen.getAllByText('The Blanket Run').length).toBeGreaterThan(0)
+    expect(screen.getByText(/all organisations and people are fictional/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /tonight's winter run/i })).toBeInTheDocument()
+  })
+
+  it('navigates between routes and shows a 404 for unknown paths', async () => {
+    window.history.pushState({}, '', '/')
+    render(<App />)
+    await userEvent.click(screen.getAllByRole('link', { name: 'Find a run' })[0]!)
+    expect(screen.getByRole('heading', { name: 'Find a run' })).toBeInTheDocument()
+
+    window.history.pushState({}, '', '/nope')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: /page not found/i })).toBeInTheDocument()
+  })
+
+  it('offers a skip link to the main content', () => {
+    window.history.pushState({}, '', '/')
+    render(<App />)
+    expect(screen.getByRole('link', { name: /skip to content/i })).toHaveAttribute('href', '#main')
   })
 })
