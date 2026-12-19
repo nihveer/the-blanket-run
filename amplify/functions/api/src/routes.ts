@@ -1,6 +1,7 @@
 import { QueryCommand } from '@aws-sdk/lib-dynamodb'
 import { getConfig } from './config'
 import { getDb } from './db'
+import { addClaimRoutes } from './claimRoutes'
 import { addReadRoutes } from './readRoutes'
 import { Router } from './router'
 
@@ -38,6 +39,7 @@ export function buildRouter(): Router {
   }))
 
   addReadRoutes(router)
+  addClaimRoutes(router)
 
   return router
 }
