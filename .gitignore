@@ -1,0 +1,26 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+amplify_outputs.json
+amplify_outputs.*.json
+.amplify/
+.aws/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
