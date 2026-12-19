@@ -6,7 +6,9 @@ Facts only, no secrets and no account ids.
 |---|---|---|
 | 2026-12-19 15:55 | Sandbox backend deployed (`ampx sandbox`) | OK |
 | 2026-12-19 16:35 | Sandbox redeploy with claim engine (`ampx sandbox --once`) | OK, live race verified |
-| 2026-12-19 | Hosting config added: `amplify.yml`, hosted origin derived from `AWS_APP_ID` and `AWS_BRANCH` | Pending console connection |
+| 2026-12-19 | Hosting config added: `amplify.yml`, hosted origin derived from `AWS_APP_ID` and `AWS_BRANCH` | Done |
+| 2026-12-19 | Amplify Hosting build 1 failed at `npm ci` (lock out of sync); build 2 failed in `vite build` reading font files | Fixed (lock regenerated; latin-only font subsets) |
+| 2026-12-19 | Amplify Hosting build 3 | **Deployment successful**; hosted URL, SPA rewrite, production account and sign-in check still to verify |
 
 ## Hosting setup (owner steps in the Amplify console)
 1. Amplify console (region Asia Pacific Mumbai) > Create new app > GitHub > authorise > repo `the-blanket-run`, branch `main`.
