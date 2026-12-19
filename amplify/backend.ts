@@ -15,6 +15,9 @@ const ALLOWED_ORIGINS = [
   'http://127.0.0.1:5173',
   // On Amplify Hosting builds, AWS_APP_ID and AWS_BRANCH are set, so the hosted origin is known
   // without any manual step. ALLOWED_ORIGINS_EXTRA can add a custom domain later.
+  // The app's public Amplify Hosting address (not a secret).
+  'https://the-blanket-run.amplify.app',
+  'https://main.the-blanket-run.amplify.app',
   ...(process.env.AWS_APP_ID && process.env.AWS_BRANCH
     ? [`https://${process.env.AWS_BRANCH}.${process.env.AWS_APP_ID}.amplifyapp.com`]
     : []),
