@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Toaster } from 'sonner'
 import { AppShell } from '@/app/AppShell'
+import { AuthGate } from '@/app/AuthGate'
 import { ErrorBoundary } from '@/app/ErrorBoundary'
 import { NotFoundPage, PlaceholderPage } from '@/app/Placeholder'
 
@@ -72,20 +73,22 @@ export default function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<AppShell />}>
-              {PAGES.map((p) => (
-                <Route
-                  key={p.path}
-                  path={p.path}
-                  element={<PlaceholderPage title={p.title} blurb={p.blurb} />}
-                />
-              ))}
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+        <AuthGate>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<AppShell />}>
+                {PAGES.map((p) => (
+                  <Route
+                    key={p.path}
+                    path={p.path}
+                    element={<PlaceholderPage title={p.title} blurb={p.blurb} />}
+                  />
+                ))}
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </AuthGate>
         <Toaster theme="dark" position="top-center" />
       </QueryClientProvider>
     </ErrorBoundary>

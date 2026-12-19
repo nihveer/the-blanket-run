@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { MoreHorizontal, Snowflake } from 'lucide-react'
+import { signOut } from 'aws-amplify/auth'
+import { LogOut, MoreHorizontal, Snowflake } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { LogoMark, Wordmark } from '@/components/brand/Logo'
+import { Button } from '@/components/ui/Button'
+import { useHealth } from '@/lib/api/system'
 import { useActor } from '@/lib/auth/useActor'
 import { NAV_ITEMS } from './nav'
 import type { NavItem } from './nav'
@@ -42,6 +45,21 @@ function TabLink({ item }: { item: NavItem }) {
   )
 }
 
+/** Tiny live proof that the browser, API Gateway, Lambda and DynamoDB are all connected. */
+function ConnectionStatus() {
+  const { data, isError, isPending } = useHealth()
+  const text = isPending
+    ? 'Checking AWS connection…'
+    : isError || !data?.tableReachable
+      ? 'AWS backend unreachable'
+      : `AWS connected · ${data.region}`
+  return (
+    <p role="status" className="m-0 text-xs">
+      {text}
+    </p>
+  )
+}
+
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
@@ -74,9 +92,16 @@ export function AppShell() {
             <SideLink key={item.to} item={item} />
           ))}
         </nav>
-        <div className="mt-auto text-sm text-ice-muted">
-          <p className="m-0 text-ice">{actor.name}</p>
-          <p className="m-0">{actor.isCoordinator ? 'Coordinator' : 'Volunteer'}</p>
+        <div className="mt-auto grid gap-2 text-sm text-ice-muted">
+          <div>
+            <p className="m-0 text-ice">{actor.name || '…'}</p>
+            <p className="m-0">{actor.isCoordinator ? 'Coordinator' : 'Volunteer'}</p>
+          </div>
+          <ConnectionStatus />
+          <Button size="sm" variant="secondary" onClick={() => void signOut()}>
+            <LogOut size={16} aria-hidden="true" />
+            Sign out
+          </Button>
         </div>
       </aside>
 
@@ -134,6 +159,13 @@ export function AppShell() {
               {item.label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="rounded-md px-3 py-2 text-left text-ice hover:bg-night-border"
+          >
+            Sign out ({actor.name || 'you'})
+          </button>
         </div>
       ) : null}
     </div>

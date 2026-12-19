@@ -1,12 +1,17 @@
+import { useMe } from '../api/system'
+
 export interface Actor {
   name: string
   isCoordinator: boolean
+  loading: boolean
 }
 
-/**
- * Placeholder identity for Phase 1 (shell only, no sign-in yet).
- * Phase 2 replaces this with the real Cognito-backed `/me` call.
- */
+/** Identity and role come from the server (`/me`, derived from the verified Cognito token). */
 export function useActor(): Actor {
-  return { name: 'Guest', isCoordinator: true }
+  const { data, isPending } = useMe()
+  return {
+    name: data?.name ?? '',
+    isCoordinator: data?.isCoordinator ?? false,
+    loading: isPending,
+  }
 }

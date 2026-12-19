@@ -37,6 +37,26 @@
   }
 }
 
+/* Cognito sign-in form, themed to the night palette */
+[data-amplify-authenticator] {
+  --amplify-colors-background-primary: var(--color-night-raised);
+  --amplify-colors-background-secondary: var(--color-night-deep);
+  --amplify-colors-font-primary: var(--color-ice);
+  --amplify-colors-font-secondary: var(--color-ice-muted);
+  --amplify-colors-font-interactive: var(--color-frost);
+  --amplify-colors-border-primary: var(--color-night-border);
+  --amplify-components-button-primary-background-color: var(--color-lantern);
+  --amplify-components-button-primary-color: var(--color-lantern-ink);
+  --amplify-components-button-primary-hover-background-color: #f5b25c;
+  --amplify-components-button-primary-hover-color: var(--color-lantern-ink);
+  --amplify-components-tabs-item-active-color: var(--color-lantern);
+  --amplify-components-tabs-item-active-border-color: var(--color-lantern);
+  --amplify-components-tabs-item-color: var(--color-ice-muted);
+  --amplify-components-fieldcontrol-focus-border-color: var(--color-lantern);
+  --amplify-components-authenticator-router-border-color: var(--color-night-border);
+  font-family: var(--font-sans);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
