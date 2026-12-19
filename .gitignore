@@ -24,3 +24,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# The hosted build reads this file; it holds only public identifiers (pool ids, API address).
+!config/amplify_outputs.production.json
