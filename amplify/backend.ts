@@ -43,6 +43,8 @@ for (const n of [1, 2, 3]) {
 table.grantReadWriteData(backend.api.resources.lambda) // least privilege: this table and its indexes only
 backend.api.addEnvironment('TABLE_NAME', table.tableName)
 backend.api.addEnvironment('ALLOWED_ORIGINS', ALLOWED_ORIGINS.join(','))
+// Enables the guarded /admin/reset-demo and race lab. Set to 'false' for a "real" deployment.
+backend.api.addEnvironment('DEMO_MODE', 'true')
 
 // --- REST API: Cognito authorizer, one proxy route to the single Lambda ------------------------
 const apiStack = backend.createStack('api-stack')

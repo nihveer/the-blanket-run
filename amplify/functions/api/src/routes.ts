@@ -1,9 +1,10 @@
 import { QueryCommand } from '@aws-sdk/lib-dynamodb'
 import { getConfig } from './config'
 import { getDb } from './db'
+import { addReadRoutes } from './readRoutes'
 import { Router } from './router'
 
-/** Only wiring-level routes exist in Phase 2. Business routes arrive in Phases 4-6. */
+/** Wiring routes live here; read endpoints and the guarded reset are in readRoutes.ts. */
 export function buildRouter(): Router {
   const router = new Router()
 
@@ -35,6 +36,8 @@ export function buildRouter(): Router {
       isCoordinator: actor.isCoordinator,
     },
   }))
+
+  addReadRoutes(router)
 
   return router
 }
