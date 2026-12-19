@@ -3,7 +3,7 @@
 Hand-off memory between sessions and roles. Newest entries at the bottom of each section.
 
 ## Current state
-- **Current phase:** 0 (environment, baseline) — in progress
+- **Current phase:** 0 complete (environment, baseline); repo https://github.com/nihveer/the-blanket-run (public, 3 commits pushed)
 - **Next phase:** 1 (scaffold and visual foundation)
 - **Sandbox deployed:** no
 - **Production (Amplify Hosting) deployed:** no
