@@ -3,6 +3,7 @@ import { signOut } from 'aws-amplify/auth'
 import { LogOut, MoreHorizontal, Snowflake } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { LogoMark, Wordmark } from '@/components/brand/Logo'
+import { TracePanel, TraceToggle } from '@/components/app/TracePanel'
 import { Button } from '@/components/ui/Button'
 import { Snowfall, SnowyLandscape } from '@/components/winter/Snowfall'
 import { useHealth } from '@/lib/api/system'
@@ -116,10 +117,13 @@ export function AppShell() {
           <div className="md:hidden">
             <Brand />
           </div>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-frost-soft px-3 py-1 text-xs whitespace-nowrap text-night">
-            <Snowflake size={14} aria-hidden="true" />
-            Tonight · 9°C (demo)
-          </span>
+          <div className="ml-auto flex items-center gap-2">
+            <TraceToggle />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-frost-soft px-3 py-1 text-xs whitespace-nowrap text-night">
+              <Snowflake size={14} aria-hidden="true" />
+              Tonight · 9°C (demo)
+            </span>
+          </div>
         </header>
 
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 md:px-6">
@@ -152,6 +156,8 @@ export function AppShell() {
           More
         </button>
       </nav>
+
+      <TracePanel />
 
       {moreOpen ? (
         <div

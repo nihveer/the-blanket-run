@@ -232,3 +232,26 @@ export const useResetDemo = () =>
       confirm: 'RESET DEMO DATA',
     }),
   )
+
+export interface RaceResult {
+  racer: string
+  outcome: 'WON' | 'REJECTED'
+  code: string
+  latencyMs: number
+}
+
+export interface RaceLabResponse {
+  bundleLabel: string
+  attempts: number
+  results: RaceResult[]
+  winners: number
+  rejected: number
+  winnerReleased: boolean
+  condition: string
+  totalMs: number
+}
+
+export const useRaceLab = () =>
+  useWrite((v: { bundleId: string; needId: string; attempts: number }) =>
+    post<RaceLabResponse>('/admin/race-lab', v),
+  )

@@ -4,13 +4,14 @@ import { Toaster } from 'sonner'
 import { AppShell } from '@/app/AppShell'
 import { AuthGate } from '@/app/AuthGate'
 import { ErrorBoundary } from '@/app/ErrorBoundary'
-import { NotFoundPage, PlaceholderPage } from '@/app/Placeholder'
+import { NotFoundPage } from '@/app/Placeholder'
 import { ActivityPage, BoardPage, ResetDemoPage } from '@/pages/CoordinatorPages'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { FindRunPage } from '@/pages/FindRunPage'
 import { InventoryPage } from '@/pages/InventoryPage'
 import { MyRunsPage, RunDetailPage } from '@/pages/MyRunsPage'
 import { NeedsPage } from '@/pages/NeedsPage'
+import { RaceLabPage } from '@/pages/RaceLabPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,14 +22,6 @@ const queryClient = new QueryClient({
     },
   },
 })
-
-const PAGES: { path: string; title: string; blurb: string }[] = [
-  {
-    path: '/coordinator/race-lab',
-    title: 'Race Lab',
-    blurb: 'Simulated simultaneous claims will appear here.',
-  },
-]
 
 export default function App() {
   return (
@@ -47,13 +40,7 @@ export default function App() {
                 <Route path="/activity" element={<ActivityPage />} />
                 <Route path="/coordinator/board" element={<BoardPage />} />
                 <Route path="/coordinator/demo" element={<ResetDemoPage />} />
-                {PAGES.map((p) => (
-                  <Route
-                    key={p.path}
-                    path={p.path}
-                    element={<PlaceholderPage title={p.title} blurb={p.blurb} />}
-                  />
-                ))}
+                <Route path="/coordinator/race-lab" element={<RaceLabPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>

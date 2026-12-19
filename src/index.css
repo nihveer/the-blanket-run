@@ -253,3 +253,18 @@
   background: none;
   border: none;
 }
+
+/* Race Lab: result rows drop in one after another. Reduced motion collapses this above. */
+@keyframes race-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.race-row {
+  animation: race-row-in 0.35s ease-out both;
+}
