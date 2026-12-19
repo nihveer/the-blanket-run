@@ -1,0 +1,12 @@
+{
+  // Amplify (Gen 3) hosting build for the React/Vite frontend.
+  // The Gen 2 backend is deployed separately with `npx ampx pipeline-deploy` (see docs/deploy-log.md).
+  "name": "the-blanket-run",
+  "deploy": {
+    "install": "npm ci --cache .npm --prefer-offline",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Client-side routes (/needs, /runs/mine, ...) must fall back to index.html.
+  "spa_fallback": "/index.html"
+}
