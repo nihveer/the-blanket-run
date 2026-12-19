@@ -1,6 +1,8 @@
 import { decodeCursor, encodeCursor } from '../store'
 import type { Page, QueryOptions, Store } from '../store'
 import type { Item } from '../keys'
+import { TransactionCancelled, condsHold } from '../tx'
+import type { TxOp } from '../tx'
 
 /** In-memory stand-in for the table, honouring sparse-index membership and ordering. */
 export class MemoryStore implements Store {
@@ -34,6 +36,40 @@ export class MemoryStore implements Store {
     return {
       items: page.map((r) => structuredClone(r)),
       nextCursor: more ? encodeCursor({ sk: last[skAttr], pk: last.PK }) : undefined,
+    }
+  }
+
+  /** Test hook: make the next N transactions fail as if another transaction held the item. */
+  conflictNext = 0
+  /** Test hook: runs before each transaction, to simulate a competing writer. */
+  beforeTransact?: () => void
+  transactCount = 0
+
+  async transact(ops: TxOp[]): Promise<void> {
+    this.transactCount++
+    this.beforeTransact?.()
+    if (this.conflictNext > 0) {
+      this.conflictNext--
+      throw new TransactionCancelled(0, 'conflict')
+    }
+    // Evaluate every condition against the current state first (all-or-nothing)...
+    for (let i = 0; i < ops.length; i++) {
+      const op = ops[i]!
+      const key = op.kind === 'put' ? String(op.item.PK) : op.pk
+      if (!condsHold(this.items.get(key), op.when)) throw new TransactionCancelled(i, 'condition')
+    }
+    // ...then apply. Nothing awaits in between, so no other call can interleave.
+    for (const op of ops) {
+      if (op.kind === 'put') {
+        this.items.set(String(op.item.PK), structuredClone(op.item))
+        continue
+      }
+      const current = this.items.get(op.pk)
+      if (!current) throw new TransactionCancelled(-1, 'other')
+      for (const [attr, delta] of Object.entries(op.add ?? {})) {
+        current[attr] = (typeof current[attr] === 'number' ? (current[attr] as number) : 0) + delta
+      }
+      for (const [attr, value] of Object.entries(op.set ?? {})) current[attr] = value
     }
   }
 

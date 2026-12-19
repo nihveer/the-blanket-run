@@ -1,8 +1,17 @@
-import { BatchWriteCommand, GetCommand, QueryCommand, ScanCommand } from '@aws-sdk/lib-dynamodb'
+import { TransactionCanceledException } from '@aws-sdk/client-dynamodb'
+import {
+  BatchWriteCommand,
+  GetCommand,
+  QueryCommand,
+  ScanCommand,
+  TransactWriteCommand,
+} from '@aws-sdk/lib-dynamodb'
 import { getConfig } from './config'
 import { getDb } from './db'
 import { DomainError } from './errors'
 import type { IndexName, Item } from './keys'
+import { TransactionCancelled, compileConditions, compileUpdate } from './tx'
+import type { TxOp } from './tx'
 
 export interface QueryOptions {
   index: IndexName
@@ -24,6 +33,8 @@ export interface Page {
 export interface Store {
   get(pk: string): Promise<Item | undefined>
   query(opts: QueryOptions): Promise<Page>
+  /** All-or-nothing write. Throws `TransactionCancelled` when a condition fails. */
+  transact(ops: TxOp[]): Promise<void>
   putMany(items: Item[]): Promise<void>
   /** Bounded wipe used only by the guarded demo reset. */
   deleteAll(): Promise<number>
@@ -46,6 +57,11 @@ export function decodeCursor(cursor: string | undefined): Record<string, unknown
     // fall through
   }
   throw new DomainError('VALIDATION_FAILED', 'That page cursor is not valid.')
+}
+
+/** DynamoDB rejects empty name/value maps, so omit them. */
+function nonEmpty<T extends object>(map: T): T | undefined {
+  return Object.keys(map).length > 0 ? map : undefined
 }
 
 export class DynamoStore implements Store {
@@ -86,6 +102,49 @@ export class DynamoStore implements Store {
     return {
       items: (res.Items ?? []) as Item[],
       nextCursor: encodeCursor(res.LastEvaluatedKey),
+    }
+  }
+
+  async transact(ops: TxOp[]): Promise<void> {
+    const TableName = this.table
+    const items = ops.map((op) => {
+      const cond = compileConditions(op.when)
+      if (op.kind === 'put') {
+        return {
+          Put: {
+            TableName,
+            Item: op.item,
+            ConditionExpression: cond.expression,
+            ExpressionAttributeNames: nonEmpty(cond.names),
+            ExpressionAttributeValues: nonEmpty(cond.values),
+          },
+        }
+      }
+      const upd = compileUpdate(op.add, op.set)
+      return {
+        Update: {
+          TableName,
+          Key: { PK: op.pk, SK: 'META' },
+          UpdateExpression: upd.expression,
+          ConditionExpression: cond.expression,
+          ExpressionAttributeNames: nonEmpty({ ...cond.names, ...upd.names }),
+          ExpressionAttributeValues: nonEmpty({ ...cond.values, ...upd.values }),
+        },
+      }
+    })
+    try {
+      await getDb().send(new TransactWriteCommand({ TransactItems: items }))
+    } catch (err) {
+      if (err instanceof TransactionCanceledException) {
+        const reasons = err.CancellationReasons ?? []
+        const failedIndex = reasons.findIndex((r) => r.Code && r.Code !== 'None')
+        const code = reasons[failedIndex]?.Code
+        // ConditionalCheckFailed is a real rule failure; TransactionConflict means another
+        // transaction was touching the same item, so a retry can legitimately succeed.
+        const kind = code === 'ConditionalCheckFailed' ? 'condition' : 'conflict'
+        throw new TransactionCancelled(failedIndex, kind)
+      }
+      throw err
     }
   }
 
