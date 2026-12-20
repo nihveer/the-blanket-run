@@ -1,6 +1,6 @@
 # The Blanket Run: write-up
 
-**Team.** [nihveer](https://github.com/nihveer) and [avan14](https://github.com/avan14).
+**Team.** Chinta Niharika ([nihveer](https://github.com/nihveer)) and Avan Sahu ([avan14](https://github.com/avan14)).
 
 **Demo video.** [https://youtu.be/c1Mf0C1DIzo](https://youtu.be/c1Mf0C1DIzo)
 
