@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource/bungee/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-500.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
 @import '@fontsource/space-grotesk/latin-400.css';
 @import '@fontsource/space-grotesk/latin-500.css';
 @import '@fontsource/caveat/latin-500.css';
@@ -22,7 +23,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.15;
   }
   :focus-visible {
@@ -301,4 +302,12 @@
 .pixel-panel [data-amplify-container] {
   width: 100%;
   min-width: 0;
+}
+
+/* Small uppercase kicker above page titles (was handwriting; now the pixel face). */
+.kicker {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }

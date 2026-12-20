@@ -1,7 +1,8 @@
 import { Suspense, lazy } from 'react'
-import { House, MapPin, Package } from 'lucide-react'
+import { House, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 import { ITEM_LABEL } from '../../shared/domain/types'
+import { PixelHero } from '@/components/winter/PixelHero'
 import { BlanketIllustration } from '@/components/brand/Logo'
 import { KpiCard } from '@/components/ui/KpiCard'
 import { ProgressBar } from '@/components/ui/ProgressBar'
@@ -112,26 +113,20 @@ export function DashboardPage() {
 
   return (
     <div className="grid gap-8 pt-2">
-      <section
-        aria-labelledby="page-title"
-        className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end"
-      >
-        <div className="flex flex-col gap-6">
-          <div>
-            <p className="m-0 font-hand text-3xl text-lantern">a warm thing, delivered</p>
-            <h1
-              id="page-title"
-              className="glow-heading m-0 mt-1 text-4xl leading-[1.05] text-ice md:text-5xl"
-            >
-              Tonight's winter run
-            </h1>
-            <p className="m-0 mt-3 max-w-xl text-ice-muted">
-              {data
-                ? `${plural(points.data?.length ?? 3, 'collection point')} stocked, ${plural(data.kpis.urgentNeeds, 'urgent request')} from shelters. Claim a bundle and it's yours alone.`
-                : 'Checking what is packed and who is waiting…'}
-            </p>
-          </div>
+      <PixelHero>
+        <p className="kicker m-0 text-lantern">a warm thing, delivered</p>
+        <h1 id="page-title" className="m-0 text-3xl leading-[1.05] text-ice md:text-5xl">
+          Tonight's winter run
+        </h1>
+        <p className="m-0 mt-2 text-ice-muted">
+          {data
+            ? `${plural(points.data?.length ?? 3, 'collection point')} stocked, ${plural(data.kpis.urgentNeeds, 'urgent request')} from shelters. Claim a bundle and it's yours alone.`
+            : 'Checking what is packed and who is waiting…'}
+        </p>
+      </PixelHero>
 
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
+        <div className="flex flex-col gap-6">
           {error ? (
             <ErrorState message={friendlyMessage(error)} onRetry={() => void refetch()} />
           ) : (
@@ -149,21 +144,18 @@ export function DashboardPage() {
                     label="Blankets"
                     value={data.kpis.unitsAvailable.BLANKET}
                     help="packed and ready"
-                    icon={<Package size={18} className="text-lantern" aria-hidden="true" />}
                   />
                   <KpiCard
                     tone="frost"
                     label="Adult jackets"
                     value={data.kpis.unitsAvailable.JACKET_ADULT}
                     help="packed and ready"
-                    icon={<Package size={18} className="text-frost" aria-hidden="true" />}
                   />
                   <KpiCard
                     tone="pine"
                     label="Child jackets"
                     value={data.kpis.unitsAvailable.JACKET_CHILD}
                     help="packed and ready"
-                    icon={<Package size={18} className="text-pine-light" aria-hidden="true" />}
                   />
                 </>
               )}

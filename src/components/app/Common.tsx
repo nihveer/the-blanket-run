@@ -61,7 +61,7 @@ export function PageHeader({
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3 pt-2">
       <div className="min-w-0">
-        {kicker ? <p className="m-0 font-hand text-2xl text-lantern">{kicker}</p> : null}
+        {kicker ? <p className="m-0 kicker text-lantern">{kicker}</p> : null}
         <h1 id="page-title" className="glow-heading m-0 text-3xl text-ice md:text-4xl">
           {title}
         </h1>

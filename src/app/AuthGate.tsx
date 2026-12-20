@@ -13,7 +13,7 @@ function Welcome() {
         <LogoMark size={52} />
         <Wordmark />
       </div>
-      <p className="m-0 font-hand text-3xl text-lantern">a warm thing, delivered</p>
+      <p className="m-0 kicker text-lantern">a warm thing, delivered</p>
       <h1 className="glow-heading m-0 mb-3 text-3xl md:text-4xl">Every blanket promised once.</h1>
       <p className="mb-4 text-ice-muted">
         Winter donation drives run on chat threads and spreadsheets, so two volunteers chase the
