@@ -3,7 +3,7 @@ import '@aws-amplify/ui-react/styles.css'
 import type { ReactNode } from 'react'
 import { LogoMark, Wordmark } from '@/components/brand/Logo'
 import { Callout } from '@/components/ui/Callout'
-import { Snowfall, SnowyLandscape } from '@/components/winter/Snowfall'
+import { PixelCamp } from '@/components/winter/PixelCamp'
 import { isAmplifyConfigured } from '@/lib/amplify'
 
 function Welcome() {
@@ -48,12 +48,13 @@ function SetupNotice() {
 function SignInLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <Snowfall />
-      <div className="relative z-10 grid flex-1 items-center gap-10 px-6 py-10 md:grid-cols-2 md:px-16">
-        <Welcome />
-        <div>{children}</div>
+      <PixelCamp />
+      <div className="relative z-10 grid flex-1 items-start gap-8 px-4 py-10 md:grid-cols-2 md:px-16">
+        <div className="pixel-panel min-w-0 p-6">
+          <Welcome />
+        </div>
+        <div className="pixel-panel min-w-0 p-4 md:self-start">{children}</div>
       </div>
-      <SnowyLandscape className="relative z-10" />
     </div>
   )
 }

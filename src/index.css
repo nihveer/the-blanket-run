@@ -268,3 +268,37 @@
 .race-row {
   animation: race-row-in 0.35s ease-out both;
 }
+
+/* Pixel-notched panel used on the sign-in page. */
+.pixel-panel {
+  border: 3px solid #27406e;
+  background: rgb(8 15 32 / 0.88);
+  clip-path: polygon(
+    0 6px,
+    3px 6px,
+    3px 3px,
+    6px 3px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 3px,
+    calc(100% - 3px) 3px,
+    calc(100% - 3px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 6px) calc(100% - 3px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 3px),
+    3px calc(100% - 3px),
+    3px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+.pixel-panel [data-amplify-authenticator],
+.pixel-panel [data-amplify-container] {
+  width: 100%;
+  min-width: 0;
+}

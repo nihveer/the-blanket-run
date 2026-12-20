@@ -1,13 +1,13 @@
 /** Decorative snowfall behind the page. Purely visual: hidden from assistive tech, no clicks. */
-const FLAKES = Array.from({ length: 26 }, (_, i) => {
+const FLAKES = Array.from({ length: 18 }, (_, i) => {
   const size = 8 + ((i * 7) % 12)
   return {
     left: `${(i * 37) % 100}%`,
     top: `${(i * 53) % 90}%`,
     size,
     opacity: 0.18 + ((i * 13) % 40) / 100,
-    duration: `${16 + (i % 9) * 3}s`,
-    delay: `-${(i * 5) % 22}s`,
+    duration: `${44 + (i % 9) * 9}s`,
+    delay: `-${(i * 11) % 60}s`,
   }
 })
 

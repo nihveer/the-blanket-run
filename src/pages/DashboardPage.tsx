@@ -6,7 +6,6 @@ import { BlanketIllustration } from '@/components/brand/Logo'
 import { KpiCard } from '@/components/ui/KpiCard'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { ErrorState } from '@/components/ui/Callout'
-import { ActivityList } from '@/components/app/Common'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { StatusChip } from '@/components/ui/StatusChip'
 import { useDashboard, usePoints, useShelters } from '@/lib/api/dashboard'
@@ -213,22 +212,6 @@ export function DashboardPage() {
             No open shelter needs right now. Coordinators can add one in Shelter needs.
           </p>
         ) : null}
-      </section>
-
-      <section aria-labelledby="recent-title" className="glass rounded-xl p-4 md:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 id="recent-title" className="m-0 text-xl text-ice">
-            Recent activity
-          </h2>
-          <Link to="/activity" className="text-sm text-frost underline">
-            View all
-          </Link>
-        </div>
-        {data ? (
-          <ActivityList items={data.recentActivity} empty="Nothing has happened yet tonight." />
-        ) : (
-          <Skeleton className="h-24" />
-        )}
       </section>
 
       <MapSection />
