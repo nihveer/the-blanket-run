@@ -2,7 +2,7 @@
 
 _Every blanket promised once, delivered where it's needed._
 
-A winter relief coordination app: volunteers claim bundles of blankets and jackets for shelters, and the database guarantees a bundle is promised only once. Built solo for WinterHacks on AWS.
+A winter relief coordination app: volunteers claim bundles of blankets and jackets for shelters, and the database guarantees a bundle is promised only once. Built by a two-person team ([nihveer](https://github.com/nihveer) and [avan14](https://github.com/avan14)) for WinterHacks on AWS.
 
 ## The problem
 
@@ -10,7 +10,7 @@ Winter donation drives run on chat threads and spreadsheets. Two volunteers chas
 
 ## Demo
 
-- Demo video: _link to be added after upload_
+- Demo video: [https://youtu.be/c1Mf0C1DIzo](https://youtu.be/c1Mf0C1DIzo)
 - Live site: _URL to be added once verified_ (sign-up is open; all data is fictional)
 - Screenshots: _to be captured from the running app_
 

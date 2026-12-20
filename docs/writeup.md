@@ -1,10 +1,16 @@
 # The Blanket Run: write-up
 
+**Team.** [nihveer](https://github.com/nihveer) and [avan14](https://github.com/avan14).
+
+**Demo video.** [https://youtu.be/c1Mf0C1DIzo](https://youtu.be/c1Mf0C1DIzo)
+
+**Repo.** [https://github.com/nihveer/the-blanket-run](https://github.com/nihveer/the-blanket-run)
+
 **Problem.** Winter donation drives run on chat threads and spreadsheets. Two volunteers chase the same bundle of blankets, and a shelter changes its mind while a volunteer is already on the road with the goods.
 
 **Who it's for, and why this season.** Volunteer drivers, drive coordinators and shelter staff during the cold weeks, when demand spikes and plans change by the hour.
 
-**What I built.** A web app with one core loop: volunteers see what each collection point holds and what each shelter asked for, claim a bundle for a need, pick it up, and deliver it. Coordinators edit needs, review problem runs and watch the whole board. Every claim is reserved once, and every change is recorded in an activity feed.
+**What we built.** A web app with one core loop: volunteers see what each collection point holds and what each shelter asked for, claim a bundle for a need, pick it up, and deliver it. Coordinators edit needs, review problem runs and watch the whole board. Every claim is reserved once, and every change is recorded in an activity feed.
 
 **Where AWS fits.** Amplify Hosting serves the React app, and Amplify Gen 2 defines the backend as code. Cognito handles sign-in and a COORDINATORS group. API Gateway (REST, Cognito authorizer, throttled) fronts one Lambda. DynamoDB holds a single table with three sparse indexes, where claims are all-or-nothing transactions. CloudWatch Logs keep one week of request logs. Everything runs in ap-south-1 on pay-per-request settings.
 
