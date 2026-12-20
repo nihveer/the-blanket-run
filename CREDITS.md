@@ -6,4 +6,4 @@
 - Backend: AWS Amplify Gen 2, Cognito, API Gateway, Lambda, DynamoDB, CloudWatch.
 - Validation: zod. Tests: Vitest.
 - All organisations, shelters and people in the demo data are fictional.
-- Built with Claude Code (Anthropic); see `docs/ai-usage.md`.
+
