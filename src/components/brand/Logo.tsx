@@ -1,7 +1,6 @@
-/** The blanket mark: three folded blankets (cream, blue, amber) tied with a rope bow. */
-export function LogoMark({ size = 40 }: { size?: number }) {
+function BlanketStack() {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
+    <>
       <rect x="6" y="38" width="52" height="15" rx="5" fill="#f2a541" />
       <path d="M6 43a5 5 0 0 1 5-5h42a5 5 0 0 1 5 5z" fill="#ffc15e" />
       <path d="M8 50h48" stroke="#c47a1e" stroke-width="1.6" stroke-linecap="round" />
@@ -21,51 +20,30 @@ export function LogoMark({ size = 40 }: { size?: number }) {
         stroke-linejoin="round"
       />
       <circle cx="32" cy="13" r="3.4" fill="#e0a43a" />
+    </>
+  )
+}
+
+/** The blanket mark: three folded blankets (cream, blue, amber) tied with a rope bow. */
+export function LogoMark({ size = 40 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
+      <BlanketStack />
     </svg>
   )
 }
 
-/** The large, detailed blanket used as the dashboard illustration. Floats gently. */
+/** The large version of the mark, used as the dashboard illustration. Floats gently. */
 export function BlanketIllustration({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 58"
+      viewBox="0 0 64 64"
       role="img"
-      aria-label="A folded quilted blanket with stitching, fringe and a snowflake"
+      aria-label="Three folded blankets tied with a rope bow"
       className={`float-gentle ${className}`}
     >
-      <ellipse
-        cx="32"
-        cy="56"
-        rx="22"
-        ry="1.6"
-        fill="#000"
-        opacity=".25"
-        className="float-shadow"
-      />
-      <rect x="6" y="10" width="52" height="38" rx="7" fill="#f2a541" />
-      <path d="M6 17a7 7 0 0 1 7-7h38a7 7 0 0 1 7 7v9H6z" fill="#ffd08a" />
-      <path d="M6 26h52" stroke="#b86e14" strokeWidth="1.2" />
-      <path d="M10 13.5h44" stroke="#e8a64e" strokeWidth=".8" strokeDasharray="1.6 1.6" />
-      <path
-        d="M14 32l8 8 8-8 8 8 8-8 8 8M14 40l8-8 8 8 8-8 8 8 8-8"
-        stroke="#b86e14"
-        strokeWidth="1"
-        strokeDasharray="1.6 1.6"
-        fill="none"
-      />
-      <path
-        d="M12 48v5M16 48v5M20 48v5M24 48v5M28 48v5M32 48v5M36 48v5M40 48v5M44 48v5M48 48v5M52 48v5"
-        stroke="#f2a541"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M47 13v9M43.1 15.2l7.8 4.6M43.1 19.8l7.8-4.6"
-        stroke="#0e1a2b"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
+      <ellipse cx="32" cy="58" rx="22" ry="2" fill="#000" opacity=".25" className="float-shadow" />
+      <BlanketStack />
     </svg>
   )
 }
