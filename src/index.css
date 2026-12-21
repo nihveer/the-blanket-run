@@ -304,6 +304,114 @@
   min-width: 0;
 }
 
+/* Cognito form inside the pixel panel: night surfaces, square pixel corners.
+   Amplify bakes its component variables at the theme root, so override the
+   rendered elements directly instead of relying on variable inheritance. */
+.pixel-panel [data-amplify-authenticator] {
+  --amplify-components-authenticator-router-background-color: transparent;
+  --amplify-components-authenticator-router-border-color: transparent;
+  --amplify-components-authenticator-router-box-shadow: none;
+  --amplify-components-authenticator-modal-background-color: transparent;
+}
+.pixel-panel .amplify-tabs,
+.pixel-panel .amplify-tabs__panel,
+.pixel-panel .amplify-tabs__list,
+.pixel-panel [data-amplify-router],
+.pixel-panel [data-amplify-router-content],
+.pixel-panel .amplify-flex,
+.pixel-panel form {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.pixel-panel [data-amplify-router] {
+  border: 0;
+}
+.pixel-panel .amplify-tabs__item {
+  background: transparent;
+  color: var(--color-ice-muted);
+  border-width: 0 0 3px;
+  border-color: #27406e;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+.pixel-panel .amplify-tabs__item:hover {
+  color: var(--color-frost);
+  background: transparent;
+}
+.pixel-panel .amplify-tabs__item[data-state='active'],
+.pixel-panel .amplify-tabs__item--active {
+  color: var(--color-lantern);
+  border-color: var(--color-lantern);
+  background: transparent;
+}
+.pixel-panel .amplify-label,
+.pixel-panel .amplify-text,
+.pixel-panel .amplify-heading {
+  color: var(--color-ice);
+}
+.pixel-panel .amplify-input,
+.pixel-panel .amplify-select,
+.pixel-panel .amplify-field-group__outer-end .amplify-button {
+  background: var(--color-night-deep);
+  color: var(--color-ice);
+  border: 2px solid #27406e;
+  border-radius: 0;
+}
+.pixel-panel .amplify-input::placeholder {
+  color: var(--color-ice-muted);
+  opacity: 0.7;
+}
+.pixel-panel .amplify-input:focus,
+.pixel-panel .amplify-input:focus-visible {
+  border-color: var(--color-lantern);
+  box-shadow: none;
+  outline: 2px solid var(--color-lantern);
+  outline-offset: 1px;
+}
+.pixel-panel .amplify-field-group__outer-end .amplify-button {
+  color: var(--color-frost);
+}
+.pixel-panel .amplify-field-group__outer-end .amplify-button:hover {
+  background: var(--color-night-raised);
+  color: var(--color-ice);
+}
+.pixel-panel .amplify-button--primary {
+  background: var(--color-lantern);
+  color: var(--color-lantern-ink);
+  border: 2px solid #f5b25c;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 0 #9a5f12;
+}
+.pixel-panel .amplify-button--primary:hover {
+  background: #f5b25c;
+  color: var(--color-lantern-ink);
+}
+.pixel-panel .amplify-button--primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9a5f12;
+}
+.pixel-panel .amplify-button--link,
+.pixel-panel .amplify-button--small {
+  background: transparent;
+  color: var(--color-frost);
+  border: 0;
+  box-shadow: none;
+}
+.pixel-panel .amplify-button--link:hover {
+  background: transparent;
+  color: var(--color-lantern);
+  text-decoration: underline;
+}
+.pixel-panel .amplify-alert {
+  border-radius: 0;
+}
+
 /* Small uppercase kicker above page titles (was handwriting; now the pixel face). */
 .kicker {
   font-family: var(--font-display);
