@@ -11,8 +11,8 @@ Winter donation drives run on chat threads and spreadsheets. Two volunteers chas
 ## Demo
 
 - Demo video: [https://youtu.be/c1Mf0C1DIzo](https://youtu.be/c1Mf0C1DIzo)
-- Live site: _URL to be added once verified_ (sign-up is open; all data is fictional)
-- Screenshots: _to be captured from the running app_
+- Live site: [https://the-blanket-run.amplify.app/](https://the-blanket-run.amplify.app/)
+
 
 ## Features
 
