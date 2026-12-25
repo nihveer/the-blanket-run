@@ -101,13 +101,7 @@ Identity and role come only from verified Cognito claims; coordinator routes are
 
 No timed claim expiry (coordinators can release any claimed run); single-partition hot keys at large scale; demo-mode endpoints are present by design. Future: EventBridge Scheduler for expiry, SNS for SMS updates, real routing, shelter logins, sharded hot keys.
 
-## AI tools used
 
-Claude Code (Anthropic). See [docs/ai-usage.md](docs/ai-usage.md).
-
-## Credits
-
-[CREDITS.md](CREDITS.md)
 
 ## Licence
 
