@@ -30,3 +30,4 @@ Thumbs.db
 
 # Internal build brief, kept locally only
 BLANKET_RUN_MASTER_PROMPT.md
+.claude/agents/
