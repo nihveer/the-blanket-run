@@ -1,6 +1,6 @@
 # AI tools used
 
-WinterHacks allows AI coding tools and asks for them to be listed in the write-up.
+The AI coding tools used to build this project.
 
 | Tool                                                    | Used for                                                                     |
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- |

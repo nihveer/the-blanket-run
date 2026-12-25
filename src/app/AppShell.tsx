@@ -133,7 +133,7 @@ export function AppShell() {
         <footer className="mt-4">
           <SnowyLandscape />
           <p className="m-0 bg-[#eaf4fb]/50 px-4 py-2 text-center text-xs text-night">
-            The Blanket Run · built for WinterHacks · demo data is fictional
+            The Blanket Run · demo data is fictional
           </p>
         </footer>
       </div>
