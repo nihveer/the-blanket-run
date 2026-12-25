@@ -1,6 +1,6 @@
 # Decisions log
 
-Format: decision, reason, rejected alternatives. Full detail lives in `BLANKET_RUN_MASTER_PROMPT.md` §4–§8.
+Format: decision, reason, rejected alternatives.
 
 ## Locked stack
 

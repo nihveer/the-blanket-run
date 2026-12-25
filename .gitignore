@@ -27,3 +27,6 @@ Thumbs.db
 
 # The hosted build reads this file; it holds only public identifiers (pool ids, API address).
 !config/amplify_outputs.production.json
+
+# Internal build brief, kept locally only
+BLANKET_RUN_MASTER_PROMPT.md
